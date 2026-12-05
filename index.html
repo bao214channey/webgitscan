@@ -1,305 +1,1498 @@
 <!DOCTYPE html>
-<html lang="vi">
+<html lang="vi" class="dark">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="theme-color" content="#101827">
-<title>BAO LIBRARY — Thư viện số cá nhân</title>
-<style>
-:root{
-  --bg:#0b1220;--surface:#111c2e;--surface2:#17243a;--text:#edf3ff;
-  --muted:#a7b5cc;--line:rgba(173,195,230,.15);--accent:#7c9cff;
-  --accent2:#51dfc0;--shadow:0 18px 55px rgba(0,0,0,.24);
-}
-body.light{
-  --bg:#f4f7fc;--surface:#fff;--surface2:#edf2fb;--text:#17243a;
-  --muted:#63718a;--line:rgba(34,58,95,.13);--accent:#496fe5;
-  --accent2:#0eaa91;--shadow:0 18px 45px rgba(42,66,110,.10);
-}
-*{box-sizing:border-box;scroll-behavior:smooth}
-body{margin:0;background:var(--bg);color:var(--text);font-family:Inter,Segoe UI,Arial,sans-serif;line-height:1.65;transition:background .35s,color .35s}
-a{color:inherit;text-decoration:none}
-button,input{font:inherit}
-.progress{height:3px;position:fixed;top:0;left:0;width:0;background:linear-gradient(90deg,var(--accent),var(--accent2));z-index:99}
-header{position:sticky;top:0;z-index:20;background:color-mix(in srgb,var(--bg) 82%,transparent);backdrop-filter:blur(18px);border-bottom:1px solid var(--line)}
-.nav{max-width:1180px;margin:auto;padding:13px 24px;display:flex;align-items:center;justify-content:space-between;gap:18px}
-.brand{font-weight:900;letter-spacing:1.5px;font-size:18px}.brand span{color:var(--accent)}
-.nav-actions{display:flex;align-items:center;gap:10px}
-.pill,.icon-btn{border:1px solid var(--line);background:var(--surface);color:var(--text);border-radius:12px;padding:9px 13px;cursor:pointer;transition:.25s}
-.pill:hover,.icon-btn:hover{transform:translateY(-2px);border-color:var(--accent)}
-.wrap{max-width:1180px;margin:auto;padding:0 24px}
-.hero{padding:76px 0 48px;display:grid;grid-template-columns:1.4fr .8fr;gap:35px;align-items:center}
-.eyebrow{color:var(--accent2);font-weight:800;letter-spacing:2px;text-transform:uppercase;font-size:12px}
-h1{font-size:clamp(38px,6vw,68px);line-height:1.06;letter-spacing:-2px;margin:14px 0}
-.gradient{background:linear-gradient(100deg,var(--accent),var(--accent2));-webkit-background-clip:text;background-clip:text;color:transparent}
-.lead{font-size:17px;color:var(--muted);max-width:650px}
-.profile{background:linear-gradient(145deg,var(--surface2),var(--surface));border:1px solid var(--line);border-radius:24px;padding:25px;box-shadow:var(--shadow);position:relative;overflow:hidden}
-.profile:after{content:"";position:absolute;width:170px;height:170px;border-radius:50%;background:var(--accent);opacity:.12;right:-55px;top:-65px;filter:blur(5px)}
-.avatar{width:52px;height:52px;border-radius:16px;background:linear-gradient(135deg,var(--accent),var(--accent2));display:grid;place-items:center;font-weight:900;color:white;font-size:20px}
-.profile h3{margin:15px 0 2px}.profile p{margin:3px 0;color:var(--muted);font-size:14px}
-.stats{display:flex;gap:10px;margin-top:20px}.stat{background:var(--surface2);padding:10px 13px;border-radius:13px;flex:1}.stat b{display:block;font-size:20px}.stat small{color:var(--muted)}
-.section-title{display:flex;justify-content:space-between;align-items:end;gap:15px;margin:24px 0 16px}
-.section-title h2{margin:0;font-size:25px}.section-title p{margin:4px 0 0;color:var(--muted)}
-.searchbar{width:min(100%,320px);background:var(--surface);border:1px solid var(--line);color:var(--text);padding:12px 15px;border-radius:13px;outline:none}
-.searchbar:focus{border-color:var(--accent);box-shadow:0 0 0 3px color-mix(in srgb,var(--accent) 18%,transparent)}
-.layout{display:grid;grid-template-columns:275px 1fr;gap:24px;align-items:start;padding-bottom:80px}
-.sidebar{position:sticky;top:83px;background:var(--surface);border:1px solid var(--line);border-radius:20px;padding:19px;max-height:calc(100vh - 105px);overflow:auto}
-.sidebar h3{font-size:13px;text-transform:uppercase;letter-spacing:1.5px;color:var(--muted);margin:0 0 12px}
-.toc{list-style:none;padding:0;margin:0}.toc li{margin:4px 0}
-.toc a{display:flex;gap:10px;align-items:center;padding:9px 10px;border-radius:10px;color:var(--muted);font-size:14px;transition:.2s}
-.toc a:hover,.toc a.active{background:var(--surface2);color:var(--text);transform:translateX(3px)}
-.toc .num{font-size:11px;color:var(--accent);font-weight:800}
-.content{min-width:0}
-.topic{background:var(--surface);border:1px solid var(--line);border-radius:22px;padding:27px;margin-bottom:18px;box-shadow:var(--shadow);scroll-margin-top:92px;animation:rise .7s both}
-.topic:nth-child(2){animation-delay:.08s}.topic:nth-child(3){animation-delay:.15s}
-.topic-head{display:flex;align-items:center;gap:14px;margin-bottom:15px}
-.topic-icon{width:47px;height:47px;border-radius:14px;display:grid;place-items:center;background:var(--surface2);font-size:23px}
-.topic h2{font-size:23px;margin:0}.topic .sub{color:var(--muted);font-size:13px}
-.topic p{color:var(--muted);margin:10px 0}
-.topic h3{font-size:16px;margin:20px 0 7px}
-.callout{border-left:3px solid var(--accent2);background:var(--surface2);padding:12px 15px;border-radius:0 12px 12px 0;margin:15px 0}
-.tags{display:flex;flex-wrap:wrap;gap:7px;margin-top:15px}.tag{font-size:11px;color:var(--accent);background:color-mix(in srgb,var(--accent) 12%,var(--surface));padding:5px 9px;border-radius:20px}
-pre{background:#0a1020;color:#dbe7ff;padding:17px;border-radius:14px;overflow:auto;font-size:13px;line-height:1.6;border:1px solid rgba(255,255,255,.08)}
-body.light pre{background:#17243a;color:#e5efff}
-.copy{float:right;border:1px solid var(--line);background:var(--surface2);color:var(--text);padding:5px 10px;border-radius:8px;cursor:pointer;font-size:12px}
-.checklist{list-style:none;padding:0}.checklist li{padding:7px 0;color:var(--muted)}.checklist input{accent-color:var(--accent);margin-right:9px}
-.empty{display:none;text-align:center;color:var(--muted);padding:35px;background:var(--surface);border-radius:18px}
-footer{border-top:1px solid var(--line);padding:28px 0;color:var(--muted);font-size:13px;text-align:center}
-.reveal{opacity:0;transform:translateY(18px);transition:opacity .6s,transform .6s}.reveal.show{opacity:1;transform:none}
-@keyframes rise{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:none}}
-@media(max-width:850px){.hero{grid-template-columns:1fr;padding-top:48px}.layout{grid-template-columns:1fr}.sidebar{position:relative;top:auto;max-height:none}.toc{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}.section-title{align-items:start;flex-direction:column}.searchbar{width:100%}}
-@media(max-width:520px){.wrap{padding:0 15px}.nav{padding:12px 15px}.brand{font-size:15px}.pill{padding:8px}.topic{padding:19px}.toc{grid-template-columns:1fr}.stats{flex-direction:column}}
-</style>
-</head>
-<body>
-<div class="progress" id="progress"></div>
-<header><nav class="nav">
-  <a class="brand" href="#top">BAO<span>.</span>LIBRARY</a>
-  <div class="nav-actions"><a class="pill" href="#muc-luc">Mục lục</a><button class="icon-btn" id="themeBtn" aria-label="Đổi giao diện">☀️ Sáng</button></div>
-</nav></header>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI Face Scanner & Biometric Analyzer | Hệ Thống Sinh Trắc Học AI</title>
+    
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- Google Fonts: Space Grotesk & JetBrains Mono -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;700&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+    
+    <!-- Font Awesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    
+    <!-- face-api.js CDN -->
+    <script defer src="https://cdn.jsdelivr.net/npm/face-api.js@0.22.2/dist/face-api.min.js"></script>
 
-<main id="top" class="wrap">
-<section class="hero">
- <div>
-  <div class="eyebrow">Personal knowledge space · 2026</div>
-  <h1>Học hôm nay.<br><span class="gradient">Kiến tạo ngày mai.</span></h1>
-  <p class="lead">Không chỉ là nơi lưu bài học — đây là không gian để hệ thống hóa kiến thức, ghi lại hành trình và từng bước xây dựng tư duy của một sinh viên Trí tuệ nhân tạo.</p>
- </div>
- <aside class="profile">
-  <div class="avatar">PB</div><h3>Phan Chí Bảo</h3>
-  <p>Sinh viên năm nhất · FPT University</p><p>MSSV: PK04964</p>
-  <div class="stats"><div class="stat"><b>06</b><small>Chủ đề học tập</small></div><div class="stat"><b>01</b><small>Hành trình</small></div></div>
- </aside>
-</section>
-
-<div class="section-title" id="muc-luc">
- <div><h2>Kho tri thức của tôi</h2><p>Chọn một chủ đề để đi thẳng đến nội dung.</p></div>
- <input class="searchbar" id="search" type="search" placeholder="⌕  Tìm kiếm bài học...">
-</div>
-
-<div class="layout">
-<aside class="sidebar">
- <h3>Danh mục nội dung</h3>
- <ul class="toc">
-  <li><a href="#ai-ml-dl"><span class="num">01</span> AI · ML · DL</a></li>
-  <li><a href="#turing"><span class="num">02</span> Phép thử Turing</a></li>
-  <li><a href="#prompt"><span class="num">03</span> Nghệ thuật viết Prompt</a></li>
-  <li><a href="#java"><span class="num">04</span> Vòng lặp For trong Java</a></li>
-  <li><a href="#python"><span class="num">05</span> Python To-do List</a></li>
-  <li><a href="#excel"><span class="num">06</span> Excel & tư duy dữ liệu</a></li>
-  <li><a href="#roadmap"><span class="num">07</span> Lộ trình học tập</a></li>
- </ul>
- <div class="callout" style="font-size:12px;margin-top:18px">💡 <b>Mẹo học:</b> Đọc một mục, tự diễn giải lại bằng lời của mình, sau đó thử áp dụng.</div>
-</aside>
-
-<div class="content" id="articles">
-<article class="topic reveal" id="ai-ml-dl" data-search="ai artificial intelligence trí tuệ nhân tạo machine learning deep learning học máy học sâu">
- <div class="topic-head"><div class="topic-icon">🧠</div><div><h2>01. AI – ML – DL: Bản đồ trí tuệ nhân tạo</h2><div class="sub">Nền tảng ngành học · Khái niệm cốt lõi</div></div></div>
- <p><b>Trí tuệ nhân tạo (AI)</b> là lĩnh vực tạo ra hệ thống có khả năng thực hiện những nhiệm vụ thường cần trí thông minh của con người, chẳng hạn nhận diện hình ảnh, hiểu ngôn ngữ và hỗ trợ ra quyết định.</p>
- <h3>Mối quan hệ giữa ba khái niệm</h3>
- <p><b>AI</b> là phạm vi rộng nhất. <b>Machine Learning (ML)</b> là một nhánh của AI, cho phép máy học quy luật từ dữ liệu. <b>Deep Learning (DL)</b> là một nhánh của ML, sử dụng mạng nơ-ron nhiều lớp để học những đặc trưng phức tạp.</p>
- <div class="callout"><b>Hãy hình dung:</b> AI là chiếc ô lớn; ML nằm bên trong chiếc ô đó; DL lại là một phần chuyên sâu của ML.</div>
- <h3>Ví dụ gần gũi</h3><p>Ứng dụng lọc thư rác có thể học từ các email đã được gắn nhãn. Hệ thống nhận diện khuôn mặt có thể sử dụng mạng nơ-ron sâu để phân tích hình ảnh.</p>
- <div class="tags"><span class="tag">AI</span><span class="tag">Machine Learning</span><span class="tag">Deep Learning</span><span class="tag">Nền tảng</span></div>
-</article>
-
-<article class="topic reveal" id="turing" data-search="turing test phép thử turing trí tuệ máy móc alan turing">
- <div class="topic-head"><div class="topic-icon">🤖</div><div><h2>02. Phép thử Turing: Máy có thể tư duy?</h2><div class="sub">Lịch sử AI · Triết học công nghệ</div></div></div>
- <p>Phép thử Turing được Alan Turing đề xuất năm 1950. Trong tình huống thử nghiệm, một người đánh giá trò chuyện bằng văn bản với một người và một máy tính mà không biết bên nào là máy. Nếu người đánh giá không thể phân biệt đáng tin cậy, máy có thể được xem là đã thể hiện khả năng giao tiếp giống con người trong phép thử đó.</p>
- <h3>Cách hoạt động</h3>
- <ol><li>Người đánh giá đặt câu hỏi qua kênh văn bản.</li><li>Con người và máy cùng phản hồi.</li><li>Người đánh giá dựa vào câu trả lời để đoán đối tượng nào là máy.</li></ol>
- <h3>Ý nghĩa và tranh luận</h3>
- <p>Phép thử tạo ra một cách tiếp cận thực tiễn để thảo luận về trí thông minh máy móc. Tuy nhiên, trò chuyện giống con người không đồng nghĩa máy thật sự hiểu, có ý thức hay suy nghĩ như con người. Một hệ thống có thể tạo câu trả lời thuyết phục nhưng vẫn mắc lỗi về logic hoặc sự thật.</p>
- <div class="callout"><b>Câu hỏi suy ngẫm:</b> Nếu một AI trả lời rất tự nhiên nhưng không hiểu ý nghĩa như con người, ta có nên gọi nó là thông minh không?</div>
- <div class="tags"><span class="tag">Alan Turing</span><span class="tag">AI Ethics</span><span class="tag">Critical Thinking</span></div>
-</article>
-
-<article class="topic reveal" id="prompt" data-search="prompt engineering kỹ thuật viết prompt role task format context ngữ cảnh">
- <div class="topic-head"><div class="topic-icon">✍️</div><div><h2>03. Nghệ thuật viết Prompt hiệu quả</h2><div class="sub">Kỹ năng làm việc cùng AI · Giao tiếp rõ ràng</div></div></div>
- <p>Prompt là chỉ dẫn hoặc yêu cầu được gửi đến mô hình AI. Một prompt tốt cần nêu rõ vai trò, nhiệm vụ, định dạng đầu ra và ngữ cảnh sử dụng.</p>
- <h3>Công thức 4 thành phần</h3>
- <ul><li><b>Role:</b> AI cần đóng vai trò gì?</li><li><b>Task:</b> Cần thực hiện nhiệm vụ nào?</li><li><b>Format:</b> Muốn nhận kết quả theo dạng nào?</li><li><b>Context:</b> Ai sẽ đọc, dùng vào việc gì và có giới hạn gì?</li></ul>
- <h3>Ví dụ prompt dành cho sinh viên năm nhất</h3>
- <pre><button class="copy" onclick="copyCode(this)">Sao chép</button><code>Bạn là giảng viên lập trình.
-Hãy giải thích vòng lặp for trong Java cho sinh viên năm nhất.
-Trình bày gồm:
-1. Một câu định nghĩa dễ hiểu.
-2. Một ví dụ code ngắn có chú thích.
-3. Ba lỗi người mới thường gặp.
-Dùng tiếng Việt đơn giản và không giả định
-người học đã có kinh nghiệm lập trình.</code></pre>
- <div class="callout">Nguyên tắc: yêu cầu càng cụ thể, kết quả càng dễ kiểm tra. Hãy đọc, xác minh và chỉnh sửa câu trả lời của AI thay vì sao chép máy móc.</div>
- <div class="tags"><span class="tag">Prompt Engineering</span><span class="tag">Role · Task · Format · Context</span></div>
-</article>
-
-<article class="topic reveal" id="java" data-search="java vòng lặp for lập trình biến điều kiện cập nhật">
- <div class="topic-head"><div class="topic-icon">☕</div><div><h2>04. Vòng lặp For trong Java</h2><div class="sub">Lập trình cơ bản · Điều khiển luồng</div></div></div>
- <p>Vòng lặp <b>for</b> dùng để lặp lại một khối lệnh khi điều kiện còn đúng. Nó thường phù hợp khi biết trước số lần lặp hoặc có thể xác định điểm kết thúc.</p>
- <h3>Cấu trúc cơ bản</h3>
- <pre><button class="copy" onclick="copyCode(this)">Sao chép</button><code>for (khởi_tạo; điều_kiện; cập_nhật) {
-    // Các câu lệnh được lặp
-}</code></pre>
- <h3>Ví dụ: In các số từ 1 đến 5</h3>
- <pre><button class="copy" onclick="copyCode(this)">Sao chép</button><code>public class Main {
-    public static void main(String[] args) {
-        for (int i = 1; i <= 5; i++) {
-            System.out.println(i);
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Space Grotesk', 'sans-serif'],
+                        mono: ['JetBrains Mono', 'monospace'],
+                    },
+                    colors: {
+                        cyber: {
+                            bg: '#050811',
+                            panel: 'rgba(13, 20, 38, 0.75)',
+                            cyan: '#00f3ff',
+                            blue: '#0066ff',
+                            purple: '#9d00ff',
+                            emerald: '#00ff9d',
+                            rose: '#ff0055',
+                            amber: '#ffaa00'
+                        }
+                    },
+                    animation: {
+                        'pulse-slow': 'pulse 3s cubic-bezier(0.4, 0, 0.6, 1) infinite',
+                        'spin-slow': 'spin 12s linear infinite',
+                    }
+                }
+            }
         }
-    }
-}</code></pre>
- <h3>Ba lỗi thường gặp</h3>
- <ul><li>Điều kiện sai khiến vòng lặp chạy thiếu hoặc thừa lần.</li><li>Quên cập nhật biến đếm, dẫn đến vòng lặp vô hạn.</li><li>Nhầm toán tử <code>&lt;</code> với <code>&lt;=</code>.</li></ul>
- <div class="tags"><span class="tag">Java</span><span class="tag">For Loop</span><span class="tag">Beginner</span></div>
-</article>
+    </script>
 
-<article class="topic reveal" id="python" data-search="python todo list danh sách việc cần làm thêm xóa hoàn thành">
- <div class="topic-head"><div class="topic-icon">🐍</div><div><h2>05. Python To-do List: Quản lý công việc</h2><div class="sub">Thực hành Python · Tư duy giải quyết vấn đề</div></div></div>
- <p>To-do List là chương trình quản lý các công việc cần thực hiện. Đây là bài tập phù hợp để luyện biến, danh sách, vòng lặp, điều kiện và hàm trong Python.</p>
- <h3>Phiên bản dòng lệnh mẫu</h3>
- <pre><button class="copy" onclick="copyCode(this)">Sao chép</button><code>tasks = []
+    <style>
+        /* Custom Cyberpunk / HUD Styling */
+        body {
+            background-color: #050811;
+            background-image: 
+                radial-gradient(circle at 15% 50%, rgba(0, 243, 255, 0.06) 0%, transparent 45%),
+                radial-gradient(circle at 85% 30%, rgba(157, 0, 255, 0.06) 0%, transparent 45%),
+                linear-gradient(rgba(0, 243, 255, 0.03) 1px, transparent 1px),
+                linear-gradient(90deg, rgba(0, 243, 255, 0.03) 1px, transparent 1px);
+            background-size: 100% 100%, 100% 100%, 36px 36px, 36px 36px;
+            color: #e2e8f0;
+            overflow-x: hidden;
+        }
 
-while True:
-    print("\\n--- TO-DO LIST ---")
-    print("1. Xem công việc")
-    print("2. Thêm công việc")
-    print("3. Xóa công việc")
-    print("4. Thoát")
+        .glass-panel {
+            background: rgba(11, 17, 32, 0.78);
+            backdrop-filter: blur(14px);
+            -webkit-backdrop-filter: blur(14px);
+            border: 1px solid rgba(0, 243, 255, 0.2);
+            box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.6), inset 0 0 20px rgba(0, 243, 255, 0.03);
+        }
 
-    choice = input("Chọn chức năng: ")
+        .hud-glow {
+            box-shadow: 0 0 15px rgba(0, 243, 255, 0.35);
+        }
 
-    if choice == "1":
-        if not tasks:
-            print("Chưa có công việc nào.")
-        else:
-            for i, task in enumerate(tasks, start=1):
-                print(f"{i}. {task}")
+        .hud-text-glow {
+            text-shadow: 0 0 10px rgba(0, 243, 255, 0.65);
+        }
 
-    elif choice == "2":
-        task = input("Nhập công việc: ").strip()
-        if task:
-            tasks.append(task)
-            print("Đã thêm công việc.")
+        /* Laser Scan Animation */
+        @keyframes laserScan {
+            0% {
+                top: 2%;
+                opacity: 0;
+            }
+            10% {
+                opacity: 1;
+            }
+            90% {
+                opacity: 1;
+            }
+            100% {
+                top: 98%;
+                opacity: 0;
+            }
+        }
 
-    elif choice == "3":
-        for i, task in enumerate(tasks, start=1):
-            print(f"{i}. {task}")
-        try:
-            number = int(input("Nhập số thứ tự cần xóa: "))
-            if 1 <= number <= len(tasks):
-                removed = tasks.pop(number - 1)
-                print("Đã xóa:", removed)
-            else:
-                print("Số thứ tự không hợp lệ.")
-        except ValueError:
-            print("Vui lòng nhập một số nguyên.")
+        .laser-beam {
+            position: absolute;
+            left: 0;
+            right: 0;
+            height: 3px;
+            background: linear-gradient(90deg, transparent, #00f3ff, #ffffff, #00f3ff, transparent);
+            box-shadow: 0 0 18px 4px rgba(0, 243, 255, 0.8), 0 -15px 30px rgba(0, 243, 255, 0.25);
+            animation: laserScan 2.8s ease-in-out infinite;
+            z-index: 20;
+            pointer-events: none;
+        }
 
-    elif choice == "4":
-        print("Hẹn gặp lại!")
-        break
-    else:
-        print("Lựa chọn không hợp lệ.")</code></pre>
- <h3>Kiến thức rút ra</h3><p><code>list</code> lưu nhiều công việc; <code>append()</code> thêm phần tử; <code>pop()</code> xóa phần tử; <code>while</code> duy trì menu cho đến khi người dùng thoát.</p>
- <div class="callout">Thử nâng cấp: thêm trạng thái hoàn thành, lưu dữ liệu vào tệp JSON và đặt ngày hết hạn cho từng công việc.</div>
- <div class="tags"><span class="tag">Python</span><span class="tag">List</span><span class="tag">While Loop</span><span class="tag">Mini Project</span></div>
-</article>
+        /* HUD Viewfinder Corners */
+        .corner-tl { position: absolute; top: 14px; left: 14px; width: 28px; height: 28px; border-top: 3px solid #00f3ff; border-left: 3px solid #00f3ff; border-top-left-radius: 6px; pointer-events: none; z-index: 25; }
+        .corner-tr { position: absolute; top: 14px; right: 14px; width: 28px; height: 28px; border-top: 3px solid #00f3ff; border-right: 3px solid #00f3ff; border-top-right-radius: 6px; pointer-events: none; z-index: 25; }
+        .corner-bl { position: absolute; bottom: 14px; left: 14px; width: 28px; height: 28px; border-bottom: 3px solid #00f3ff; border-left: 3px solid #00f3ff; border-bottom-left-radius: 6px; pointer-events: none; z-index: 25; }
+        .corner-br { position: absolute; bottom: 14px; right: 14px; width: 28px; height: 28px; border-bottom: 3px solid #00f3ff; border-right: 3px solid #00f3ff; border-bottom-right-radius: 6px; pointer-events: none; z-index: 25; }
 
-<article class="topic reveal" id="excel" data-search="excel bảng tính công thức tính lương sum if dữ liệu">
- <div class="topic-head"><div class="topic-icon">📊</div><div><h2>06. Excel & tư duy dữ liệu</h2><div class="sub">Tin học ứng dụng · Phân tích bảng tính</div></div></div>
- <p>Excel hỗ trợ tổ chức, tính toán và phân tích dữ liệu. Khi làm bài tập bảng lương, hãy xác định rõ từng cột đầu vào, quy tắc tính và kết quả cần xuất ra.</p>
- <h3>Một số hàm thường dùng</h3>
- <ul><li><code>SUM(range)</code>: tính tổng một vùng dữ liệu.</li><li><code>AVERAGE(range)</code>: tính giá trị trung bình.</li><li><code>IF(condition, value_if_true, value_if_false)</code>: xử lý điều kiện.</li><li><code>COUNT(range)</code>: đếm ô chứa dữ liệu số.</li></ul>
- <div class="callout"><b>Ví dụ:</b> Nếu lương cơ bản ở ô B2 và phụ cấp ở C2, công thức tổng thu nhập đơn giản có thể là <code>=B2+C2</code>. Công thức thực tế cần căn cứ quy định của đề bài.</div>
- <h3>Quy trình làm bài</h3><ol><li>Đọc yêu cầu và xác định dữ liệu đầu vào.</li><li>Viết công thức cho một dòng mẫu.</li><li>Kiểm tra kết quả bằng phép tính thủ công.</li><li>Sao chép công thức và định dạng bảng.</li></ol>
- <div class="tags"><span class="tag">Excel</span><span class="tag">Spreadsheet</span><span class="tag">Data Literacy</span></div>
-</article>
+        /* Custom Scrollbar */
+        ::-webkit-scrollbar { width: 6px; height: 6px; }
+        ::-webkit-scrollbar-track { background: #050811; }
+        ::-webkit-scrollbar-thumb { background: rgba(0, 243, 255, 0.3); border-radius: 9999px; }
+        ::-webkit-scrollbar-thumb:hover { background: rgba(0, 243, 255, 0.6); }
 
-<article class="topic reveal" id="roadmap" data-search="lộ trình học tập sinh viên fpt trí tuệ nhân tạo kỷ luật mục tiêu">
- <div class="topic-head"><div class="topic-icon">🚀</div><div><h2>07. Lộ trình phát triển của tôi</h2><div class="sub">Từ sinh viên năm nhất đến kỹ sư AI</div></div></div>
- <p>Đích đến không phải học thật nhiều trong một ngày, mà là tích lũy năng lực đều đặn: nền tảng lập trình, toán học, tư duy dữ liệu, tiếng Anh và khả năng xây dựng sản phẩm.</p>
- <h3>Những việc nên duy trì</h3>
- <ul class="checklist">
-  <li><label><input type="checkbox"> Ôn lại bài sau mỗi buổi học</label></li>
-  <li><label><input type="checkbox"> Luyện Python hoặc Java ít nhất 30 phút mỗi ngày</label></li>
-  <li><label><input type="checkbox"> Củng cố toán nền tảng và tư duy logic</label></li>
-  <li><label><input type="checkbox"> Học từ vựng tiếng Anh chuyên ngành</label></li>
-  <li><label><input type="checkbox"> Hoàn thành một mini project mỗi học kỳ</label></li>
-  <li><label><input type="checkbox"> Lưu code và ghi chú tiến độ học tập</label></li>
- </ul>
- <div class="callout"><b>Thông điệp dành cho bản thân:</b> Mỗi dòng code hôm nay là một viên gạch nhỏ. Đừng so sánh chương đầu tiên của mình với chương thứ mười của người khác — hãy tiến bộ hơn chính mình ngày hôm qua.</div>
- <div class="tags"><span class="tag">Study Plan</span><span class="tag">Discipline</span><span class="tag">AI Career</span></div>
-</article>
-<div class="empty" id="empty">Không tìm thấy chủ đề phù hợp. Thử một từ khóa khác nhé!</div>
-</div>
-</div>
-</main>
-<footer><div class="wrap">BAO.LIBRARY · Không gian học tập cá nhân của Phan Chí Bảo · FPT University<br>Build your knowledge, one page at a time.</div></footer>
-<script>
-const body=document.body,themeBtn=document.getElementById('themeBtn');
-const savedTheme=localStorage.getItem('bao-theme');
-if(savedTheme==='light'){body.classList.add('light');themeBtn.textContent='🌙 Tối';}
-themeBtn.addEventListener('click',()=>{
- body.classList.toggle('light');
- const light=body.classList.contains('light');
- themeBtn.textContent=light?'🌙 Tối':'☀️ Sáng';
- localStorage.setItem('bao-theme',light?'light':'dark');
-});
-window.addEventListener('scroll',()=>{
- const max=document.documentElement.scrollHeight-window.innerHeight;
- document.getElementById('progress').style.width=(max>0?window.scrollY/max*100:0)+'%';
-});
-const search=document.getElementById('search');
-const articles=[...document.querySelectorAll('.topic')];
-search.addEventListener('input',()=>{
- const q=search.value.toLocaleLowerCase('vi').trim();let visible=0;
- articles.forEach(article=>{
-  const match=(article.innerText+' '+article.dataset.search).toLocaleLowerCase('vi').includes(q);
-  article.style.display=match?'block':'none';if(match)visible++;
- });
- document.getElementById('empty').style.display=visible?'none':'block';
-});
-function copyCode(button){
- const code=button.parentElement.querySelector('code').innerText;
- navigator.clipboard.writeText(code).then(()=>{
-  const old=button.textContent;button.textContent='Đã sao chép ✓';
-  setTimeout(()=>button.textContent=old,1400);
- }).catch(()=>{button.textContent='Không thể sao chép';});
-}
-const observer=new IntersectionObserver(entries=>{
- entries.forEach(entry=>{
-  if(entry.isIntersecting)entry.target.classList.add('show');
- });
-},{threshold:.12});
-document.querySelectorAll('.reveal').forEach(el=>observer.observe(el));
-const sections=articles;
-const links=[...document.querySelectorAll('.toc a')];
-const spy=new IntersectionObserver(entries=>{
- entries.forEach(entry=>{
-  if(entry.isIntersecting){
-   links.forEach(link=>link.classList.toggle('active',link.getAttribute('href')==='#'+entry.target.id));
-  }
- });
-},{rootMargin:'-20% 0px -65% 0px'});
-sections.forEach(section=>spy.observe(section));
-</script>
+        /* Video mirror for natural webcam feel */
+        .mirror-mode {
+            transform: scaleX(-1);
+        }
+    </style>
+</head>
+<body class="min-h-screen flex flex-col justify-between selection:bg-cyan-500 selection:text-slate-950">
+
+    <!-- Top Navigation / Telemetry Header -->
+    <header class="border-b border-cyan-500/20 bg-slate-950/80 backdrop-blur-md sticky top-0 z-40">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-3 flex flex-wrap items-center justify-between gap-3">
+            <!-- Brand & System Title -->
+            <div class="flex items-center gap-3">
+                <div class="relative w-10 h-10 rounded-xl bg-cyan-500/10 border border-cyan-400/50 flex items-center justify-center hud-glow">
+                    <i class="fa-solid fa-expand text-cyan-400 text-lg animate-pulse"></i>
+                    <span class="absolute -top-1 -right-1 w-2.5 h-2.5 rounded-full bg-emerald-400 animate-ping"></span>
+                </div>
+                <div>
+                    <div class="flex items-center gap-2">
+                        <h1 class="text-lg sm:text-xl font-bold tracking-wider text-white uppercase hud-text-glow">
+                            NEURA<span class="text-cyan-400">SCAN</span> AI
+                        </h1>
+                        <span class="text-[10px] font-mono px-2 py-0.5 rounded-full bg-cyan-500/15 border border-cyan-400/40 text-cyan-300">
+                            v4.2 BIOMETRIC
+                        </span>
+                    </div>
+                    <p class="text-xs text-slate-400 font-mono hidden sm:block">HỆ THỐNG PHÂN TÍCH SINH TRẮC HỌC & NHẬN DIỆN KHUÔN MẶT</p>
+                </div>
+            </div>
+
+            <!-- System Status Indicators -->
+            <div class="flex items-center gap-3 sm:gap-5 text-xs font-mono">
+                <div class="flex items-center gap-2 px-3 py-1.5 rounded-xl bg-slate-900/90 border border-slate-700/80">
+                    <span id="aiEngineDot" class="w-2 h-2 rounded-full bg-amber-400 animate-pulse"></span>
+                    <span class="text-slate-400">LÕI AI:</span>
+                    <span id="aiEngineStatus" class="text-amber-300 font-semibold">ĐANG KHỞI TẠO...</span>
+                </div>
+
+                <div class="hidden md:flex items-center gap-2 px-3 py-1.5 rounded-xl bg-slate-900/90 border border-slate-700/80">
+                    <i class="fa-solid fa-microchip text-cyan-400"></i>
+                    <span class="text-slate-400">FPS:</span>
+                    <span id="fpsCounter" class="text-cyan-300 font-bold">00</span>
+                </div>
+
+                <button id="soundToggleBtn" title="Bật/Tắt âm thanh phản hồi" class="p-2.5 rounded-xl bg-slate-900/90 border border-cyan-500/30 text-cyan-400 hover:bg-cyan-500/10 transition">
+                    <i id="soundIcon" class="fa-solid fa-volume-high"></i>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- Notification Banner (Replaces alert) -->
+    <div id="toastBanner" class="fixed top-20 right-4 z-50 max-w-sm transform translate-x-[120%] transition-transform duration-300">
+        <div class="glass-panel rounded-2xl p-4 border-l-4 border-cyan-400 shadow-2xl flex items-start gap-3">
+            <i id="toastIcon" class="fa-solid fa-circle-info text-cyan-400 mt-0.5 text-lg"></i>
+            <div class="flex-1">
+                <h4 id="toastTitle" class="text-sm font-bold text-white">Thông báo hệ thống</h4>
+                <p id="toastMessage" class="text-xs text-slate-300 mt-1 leading-relaxed"></p>
+            </div>
+            <button onclick="hideToast()" class="text-slate-400 hover:text-white p-1">
+                <i class="fa-solid fa-xmark"></i>
+            </button>
+        </div>
+    </div>
+
+    <!-- Main Workspace -->
+    <main class="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-6">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+            
+            <!-- Left Column: Biometric Scanner Viewport (7 cols on lg) -->
+            <div class="lg:col-span-7 flex flex-col gap-4">
+                
+                <!-- Mode Switcher & Primary Controls -->
+                <div class="glass-panel rounded-2xl p-3 flex flex-wrap items-center justify-between gap-3">
+                    <!-- Input Mode Tabs -->
+                    <div class="flex bg-slate-950/90 p-1 rounded-xl border border-slate-800 w-full sm:w-auto">
+                        <button id="tabCamera" onclick="switchMode('camera')" class="flex-1 sm:flex-initial flex items-center justify-center gap-2 px-4 py-2 rounded-lg text-xs sm:text-sm font-semibold transition-all bg-cyan-500/20 text-cyan-300 border border-cyan-400/50 shadow-sm">
+                            <i class="fa-solid fa-video"></i>
+                            <span>Camera Trực Tiếp</span>
+                        </button>
+                        <button id="tabUpload" onclick="switchMode('upload')" class="flex-1 sm:flex-initial flex items-center justify-center gap-2 px-4 py-2 rounded-lg text-xs sm:text-sm font-semibold transition-all text-slate-400 hover:text-white border border-transparent">
+                            <i class="fa-solid fa-image"></i>
+                            <span>Tải Ảnh Lên</span>
+                        </button>
+                    </div>
+
+                    <!-- Mesh & Overlay Toggle Pills -->
+                    <div class="flex items-center gap-2 w-full sm:w-auto justify-end">
+                        <button id="toggleMeshBtn" onclick="toggleOverlayOption('mesh')" class="px-3 py-2 rounded-xl text-xs font-mono border border-cyan-500/40 bg-cyan-500/15 text-cyan-300 hover:bg-cyan-500/25 transition flex items-center gap-1.5">
+                            <i class="fa-solid fa-diagram-project"></i>
+                            <span>Lưới 68 Điểm</span>
+                        </button>
+                        <button id="toggleLaserBtn" onclick="toggleOverlayOption('laser')" class="px-3 py-2 rounded-xl text-xs font-mono border border-cyan-500/40 bg-cyan-500/15 text-cyan-300 hover:bg-cyan-500/25 transition flex items-center gap-1.5">
+                            <i class="fa-solid fa-barcode"></i>
+                            <span>Tia Laser</span>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Scanner Viewport Container -->
+                <div class="glass-panel rounded-3xl p-3 sm:p-4 relative overflow-hidden">
+                    <!-- Top Telemetry Strip inside viewport -->
+                    <div class="flex items-center justify-between text-[11px] font-mono text-cyan-400/80 mb-2 px-1">
+                        <span id="viewportCoord">REC // 00.00.00 - SCAN_MATRIX_READY</span>
+                        <span id="resolutionBadge">ĐỘ PHÂN GIẢI: -- x --</span>
+                    </div>
+
+                    <!-- Aspect Ratio Media Stage -->
+                    <div id="scannerStage" class="relative w-full aspect-[4/3] sm:aspect-[16/10] bg-slate-950 rounded-2xl overflow-hidden border border-cyan-500/30 flex items-center justify-center group">
+                        
+                        <!-- HUD Corner Brackets -->
+                        <div class="corner-tl"></div>
+                        <div class="corner-tr"></div>
+                        <div class="corner-bl"></div>
+                        <div class="corner-br"></div>
+
+                        <!-- Animated Laser Beam -->
+                        <div id="laserBeam" class="laser-beam hidden"></div>
+
+                        <!-- Center Target Reticle (Shown when idle) -->
+                        <div id="idleOverlay" class="absolute inset-0 flex flex-col items-center justify-center text-center p-6 z-10 bg-slate-950/75 backdrop-blur-sm transition-opacity duration-300">
+                            <div class="w-20 h-20 rounded-full border-2 border-dashed border-cyan-400/60 flex items-center justify-center mb-4 relative">
+                                <div class="w-14 h-14 rounded-full bg-cyan-500/10 border border-cyan-400/40 flex items-center justify-center">
+                                    <i id="idleIcon" class="fa-solid fa-face-viewfinder text-3xl text-cyan-400"></i>
+                                </div>
+                            </div>
+                            <h3 id="idleTitle" class="text-base sm:text-lg font-bold text-white mb-1">Sẵn Sàng Quét Khuôn Mặt</h3>
+                            <p id="idleSubtitle" class="text-xs sm:text-sm text-slate-400 max-w-md mb-5">
+                                Nhấn nút <span class="text-cyan-400 font-semibold">"Bật Camera"</span> bên dưới để bắt đầu nhận diện sinh trắc học theo thời gian thực.
+                            </p>
+                            <button id="quickStartBtn" onclick="handleQuickStart()" class="px-5 py-2.5 rounded-xl bg-gradient-to-r from-cyan-500 to-blue-600 hover:from-cyan-400 hover:to-blue-500 text-slate-950 font-bold text-sm shadow-lg shadow-cyan-500/25 transition transform active:scale-95 flex items-center gap-2">
+                                <i class="fa-solid fa-power-off"></i>
+                                <span>Kích Hoạt Cảm Biến</span>
+                            </button>
+                        </div>
+
+                        <!-- Video Element for Webcam -->
+                        <video id="webcamVideo" class="w-full h-full object-cover mirror-mode hidden" autoplay muted playsinline></video>
+
+                        <!-- Image Element for Uploaded Photo -->
+                        <img id="uploadedImage" class="w-full h-full object-contain hidden" alt="Ảnh phân tích sinh trắc học" />
+
+                        <!-- Transparent Canvas for Landmarks & Bounding Box -->
+                        <canvas id="overlayCanvas" class="absolute inset-0 w-full h-full pointer-events-none z-20"></canvas>
+
+                        <!-- Bottom Floating Status Pill on Viewport -->
+                        <div class="absolute bottom-3 left-1/2 -translate-x-1/2 z-30 px-4 py-1.5 rounded-full bg-slate-950/85 border border-cyan-500/40 backdrop-blur-md flex items-center gap-2.5 shadow-lg">
+                            <span id="scanStatusIndicator" class="w-2.5 h-2.5 rounded-full bg-slate-500"></span>
+                            <span id="scanStatusText" class="text-xs font-mono font-semibold text-slate-200 whitespace-nowrap">TRẠNG THÁI: ĐANG CHỜ TÍN HIỆU</span>
+                        </div>
+                    </div>
+
+                    <!-- Bottom Action Bar -->
+                    <div class="mt-4 flex flex-wrap items-center justify-between gap-3">
+                        <!-- Camera Controls -->
+                        <div id="cameraControls" class="flex flex-wrap items-center gap-2.5 w-full sm:w-auto">
+                            <button id="toggleCameraBtn" onclick="toggleCamera()" class="flex-1 sm:flex-initial px-4 py-2.5 rounded-xl bg-cyan-500 hover:bg-cyan-400 text-slate-950 font-bold text-xs sm:text-sm transition flex items-center justify-center gap-2 shadow-lg shadow-cyan-500/20">
+                                <i class="fa-solid fa-video"></i>
+                                <span id="toggleCameraText">Bật Camera</span>
+                            </button>
+
+                            <button id="captureAnalyzeBtn" onclick="captureAndFreeze()" disabled class="flex-1 sm:flex-initial px-4 py-2.5 rounded-xl bg-slate-800/90 hover:bg-slate-700 disabled:opacity-40 disabled:pointer-events-none text-cyan-300 border border-cyan-500/40 font-semibold text-xs sm:text-sm transition flex items-center justify-center gap-2">
+                                <i class="fa-solid fa-camera-retro"></i>
+                                <span id="captureBtnText">Chụp & Phân Tích</span>
+                            </button>
+                        </div>
+
+                        <!-- Upload Controls (Hidden by default) -->
+                        <div id="uploadControls" class="hidden flex-wrap items-center gap-2.5 w-full sm:w-auto">
+                            <input type="file" id="imageFileInput" accept="image/*" class="hidden" onchange="handleImageUpload(event)">
+                            <button onclick="document.getElementById('imageFileInput').click()" class="flex-1 sm:flex-initial px-4 py-2.5 rounded-xl bg-cyan-500 hover:bg-cyan-400 text-slate-950 font-bold text-xs sm:text-sm transition flex items-center justify-center gap-2 shadow-lg shadow-cyan-500/20">
+                                <i class="fa-solid fa-cloud-arrow-up"></i>
+                                <span>Chọn Ảnh Từ Thiết Bị</span>
+                            </button>
+
+                            <button onclick="loadSamplePortrait()" class="flex-1 sm:flex-initial px-4 py-2.5 rounded-xl bg-slate-800/90 hover:bg-slate-700 text-cyan-300 border border-cyan-500/40 font-semibold text-xs sm:text-sm transition flex items-center justify-center gap-2">
+                                <i class="fa-solid fa-user-astronaut"></i>
+                                <span>Dùng Ảnh Mẫu AI</span>
+                            </button>
+                        </div>
+
+                        <!-- Export Report Button -->
+                        <button id="exportReportBtn" onclick="openBiometricModal()" disabled class="w-full sm:w-auto px-4 py-2.5 rounded-xl bg-gradient-to-r from-purple-600/80 to-indigo-600/80 hover:from-purple-500 hover:to-indigo-500 disabled:opacity-40 disabled:pointer-events-none text-white border border-purple-400/40 font-semibold text-xs sm:text-sm transition flex items-center justify-center gap-2 shadow-lg shadow-purple-500/20">
+                            <i class="fa-solid fa-id-card-clip"></i>
+                            <span>Xuất Báo Cáo Quét</span>
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Right Column: Biometric Telemetry Panel (5 cols on lg) -->
+            <div class="lg:col-span-5 flex flex-col gap-4">
+                
+                <!-- Primary Biometric Identity Card -->
+                <div class="glass-panel rounded-3xl p-5">
+                    <div class="flex items-center justify-between border-b border-slate-800 pb-3 mb-4">
+                        <div class="flex items-center gap-2">
+                            <i class="fa-solid fa-fingerprint text-cyan-400 text-lg"></i>
+                            <h2 class="text-sm sm:text-base font-bold uppercase tracking-wider text-white">Thông Số Sinh Trắc Học</h2>
+                        </div>
+                        <span id="subjectIdBadge" class="text-xs font-mono px-2.5 py-1 rounded-lg bg-slate-900 border border-slate-700 text-slate-400">
+                            ID: #UNKNOWN
+                        </span>
+                    </div>
+
+                    <!-- Top 3 KPI Metrics Grid -->
+                    <div class="grid grid-cols-3 gap-3 mb-5">
+                        <!-- Confidence -->
+                        <div class="bg-slate-950/80 border border-slate-800/90 rounded-2xl p-3 text-center">
+                            <span class="text-[11px] font-mono text-slate-400 block mb-1">ĐỘ TIN CẬY</span>
+                            <span id="metricConfidence" class="text-lg sm:text-xl font-bold font-mono text-emerald-400">--%</span>
+                        </div>
+                        <!-- Estimated Age -->
+                        <div class="bg-slate-950/80 border border-slate-800/90 rounded-2xl p-3 text-center">
+                            <span class="text-[11px] font-mono text-slate-400 block mb-1">TUỔI DỰ ĐOÁN</span>
+                            <span id="metricAge" class="text-lg sm:text-xl font-bold font-mono text-cyan-400">--</span>
+                        </div>
+                        <!-- Gender -->
+                        <div class="bg-slate-950/80 border border-slate-800/90 rounded-2xl p-3 text-center">
+                            <span class="text-[11px] font-mono text-slate-400 block mb-1">GIỚI TÍNH</span>
+                            <span id="metricGender" class="text-base sm:text-lg font-bold text-purple-300">--</span>
+                        </div>
+                    </div>
+
+                    <!-- Structural Geometry Metrics (Symmetry & Head Tilt) -->
+                    <div class="space-y-3 bg-slate-950/60 rounded-2xl p-4 border border-slate-800/80">
+                        <div class="flex items-center justify-between text-xs">
+                            <span class="text-slate-400 flex items-center gap-1.5">
+                                <i class="fa-solid fa-scale-balanced text-cyan-400"></i>
+                                <span>Độ đối xứng khuôn mặt (Symmetry)</span>
+                            </span>
+                            <span id="metricSymmetry" class="font-mono font-bold text-cyan-300">--%</span>
+                        </div>
+                        <div class="w-full h-2 bg-slate-900 rounded-full overflow-hidden">
+                            <div id="symmetryBar" class="h-full bg-gradient-to-r from-cyan-500 to-emerald-400 rounded-full transition-all duration-300" style="width: 0%"></div>
+                        </div>
+
+                        <div class="grid grid-cols-2 gap-3 pt-2 border-t border-slate-800/80 text-xs font-mono">
+                            <div class="flex items-center justify-between">
+                                <span class="text-slate-400">Góc nghiêng (Roll):</span>
+                                <span id="metricTilt" class="text-white font-semibold">0.0°</span>
+                            </div>
+                            <div class="flex items-center justify-between">
+                                <span class="text-slate-400">Điểm mốc (Mesh):</span>
+                                <span id="metricLandmarks" class="text-cyan-400 font-semibold">0 / 68</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Real-time Emotion Spectrum Analysis -->
+                <div class="glass-panel rounded-3xl p-5">
+                    <div class="flex items-center justify-between border-b border-slate-800 pb-3 mb-4">
+                        <div class="flex items-center gap-2">
+                            <i class="fa-solid fa-brain text-purple-400 text-lg"></i>
+                            <h2 class="text-sm sm:text-base font-bold uppercase tracking-wider text-white">Phân Tích Biểu Cảm AI</h2>
+                        </div>
+                        <span id="dominantEmotionBadge" class="text-xs font-semibold px-2.5 py-1 rounded-lg bg-purple-500/15 border border-purple-400/40 text-purple-300">
+                            Chưa xác định
+                        </span>
+                    </div>
+
+                    <!-- Emotion Horizontal Progress Bars -->
+                    <div id="emotionBarsContainer" class="space-y-3.5">
+                        <!-- Joy / Happy -->
+                        <div>
+                            <div class="flex justify-between text-xs mb-1">
+                                <span class="text-slate-300 font-medium flex items-center gap-1.5"><span>😊</span> Vui vẻ (Happy)</span>
+                                <span id="emo-happy-val" class="font-mono text-emerald-400">0%</span>
+                            </div>
+                            <div class="w-full h-2 bg-slate-900 rounded-full overflow-hidden">
+                                <div id="emo-happy-bar" class="h-full bg-emerald-400 rounded-full transition-all duration-200" style="width: 0%"></div>
+                            </div>
+                        </div>
+
+                        <!-- Neutral -->
+                        <div>
+                            <div class="flex justify-between text-xs mb-1">
+                                <span class="text-slate-300 font-medium flex items-center gap-1.5"><span>😐</span> Bình tĩnh (Neutral)</span>
+                                <span id="emo-neutral-val" class="font-mono text-cyan-400">0%</span>
+                            </div>
+                            <div class="w-full h-2 bg-slate-900 rounded-full overflow-hidden">
+                                <div id="emo-neutral-bar" class="h-full bg-cyan-400 rounded-full transition-all duration-200" style="width: 0%"></div>
+                            </div>
+                        </div>
+
+                        <!-- Surprised -->
+                        <div>
+                            <div class="flex justify-between text-xs mb-1">
+                                <span class="text-slate-300 font-medium flex items-center gap-1.5"><span>😲</span> Ngạc nhiên (Surprised)</span>
+                                <span id="emo-surprised-val" class="font-mono text-amber-400">0%</span>
+                            </div>
+                            <div class="w-full h-2 bg-slate-900 rounded-full overflow-hidden">
+                                <div id="emo-surprised-bar" class="h-full bg-amber-400 rounded-full transition-all duration-200" style="width: 0%"></div>
+                            </div>
+                        </div>
+
+                        <!-- Sad -->
+                        <div>
+                            <div class="flex justify-between text-xs mb-1">
+                                <span class="text-slate-300 font-medium flex items-center gap-1.5"><span>😢</span> Buồn bã (Sad)</span>
+                                <span id="emo-sad-val" class="font-mono text-blue-400">0%</span>
+                            </div>
+                            <div class="w-full h-2 bg-slate-900 rounded-full overflow-hidden">
+                                <div id="emo-sad-bar" class="h-full bg-blue-400 rounded-full transition-all duration-200" style="width: 0%"></div>
+                            </div>
+                        </div>
+
+                        <!-- Angry -->
+                        <div>
+                            <div class="flex justify-between text-xs mb-1">
+                                <span class="text-slate-300 font-medium flex items-center gap-1.5"><span>😠</span> Tức giận (Angry)</span>
+                                <span id="emo-angry-val" class="font-mono text-rose-400">0%</span>
+                            </div>
+                            <div class="w-full h-2 bg-slate-900 rounded-full overflow-hidden">
+                                <div id="emo-angry-bar" class="h-full bg-rose-500 rounded-full transition-all duration-200" style="width: 0%"></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Live System Terminal Log -->
+                <div class="glass-panel rounded-2xl p-4">
+                    <div class="flex items-center justify-between mb-2">
+                        <span class="text-[11px] font-mono text-cyan-400 uppercase tracking-wider flex items-center gap-1.5">
+                            <i class="fa-solid fa-terminal"></i> Nhật Ký Hệ Thống AI
+                        </span>
+                        <span class="text-[10px] font-mono text-slate-500">LIVE TELEMETRY</span>
+                    </div>
+                    <div id="systemLogBox" class="h-24 overflow-y-auto font-mono text-[11px] text-slate-400 space-y-1 bg-slate-950/90 p-2.5 rounded-xl border border-slate-800/80">
+                        <div class="text-cyan-400">[SYSTEM] Khởi động giao diện NeuraScan Biometric HUD...</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- Biometric ID Card Report Modal -->
+    <div id="biometricModal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-slate-950/85 backdrop-blur-md">
+        <div class="glass-panel rounded-3xl max-w-lg w-full p-6 border border-cyan-400/50 shadow-2xl relative animate-[fadeIn_0.2s_ease-out]">
+            <button onclick="closeBiometricModal()" class="absolute top-4 right-4 w-9 h-9 rounded-xl bg-slate-900 border border-slate-700 text-slate-400 hover:text-white flex items-center justify-center">
+                <i class="fa-solid fa-xmark"></i>
+            </button>
+
+            <div class="flex items-center gap-2.5 mb-4">
+                <div class="w-9 h-9 rounded-xl bg-cyan-500/20 border border-cyan-400/50 flex items-center justify-center text-cyan-400">
+                    <i class="fa-solid fa-shield-halved"></i>
+                </div>
+                <div>
+                    <h3 class="text-lg font-bold text-white uppercase tracking-wide">Thẻ Hồ Sơ Sinh Trắc Học</h3>
+                    <p class="text-xs font-mono text-cyan-400">CHỨNG THỰC BỞI NEURASCAN AI ENGINE</p>
+                </div>
+            </div>
+
+            <!-- ID Card Visual Preview -->
+            <div id="idCardPrintable" class="bg-gradient-to-br from-slate-900 via-slate-950 to-cyan-950/50 border border-cyan-500/40 rounded-2xl p-4 mb-5 relative overflow-hidden">
+                <div class="flex flex-col sm:flex-row gap-4 items-center">
+                    <!-- Captured Face Snapshot -->
+                    <div class="w-28 h-28 rounded-2xl overflow-hidden border-2 border-cyan-400/70 bg-slate-950 shrink-0 relative">
+                        <canvas id="snapshotPreviewCanvas" class="w-full h-full object-cover"></canvas>
+                        <div class="absolute bottom-0 inset-x-0 bg-cyan-500/90 text-slate-950 text-[9px] font-mono font-bold text-center py-0.5">
+                            VERIFIED FACE
+                        </div>
+                    </div>
+
+                    <!-- Biometric Summary Info -->
+                    <div class="flex-1 w-full space-y-2 text-xs font-mono">
+                        <div class="flex justify-between border-b border-slate-800 pb-1">
+                            <span class="text-slate-400">MÃ ĐỊNH DANH:</span>
+                            <span id="reportId" class="text-cyan-300 font-bold">#NS-84920</span>
+                        </div>
+                        <div class="flex justify-between border-b border-slate-800 pb-1">
+                            <span class="text-slate-400">THỜI GIAN QUÉT:</span>
+                            <span id="reportTime" class="text-slate-200">--:--:--</span>
+                        </div>
+                        <div class="flex justify-between border-b border-slate-800 pb-1">
+                            <span class="text-slate-400">TUỔI / GIỚI TÍNH:</span>
+                            <span id="reportAgeGender" class="text-white font-semibold">--</span>
+                        </div>
+                        <div class="flex justify-between border-b border-slate-800 pb-1">
+                            <span class="text-slate-400">BIỂU CẢM CHÍNH:</span>
+                            <span id="reportEmotion" class="text-emerald-400 font-semibold">--</span>
+                        </div>
+                        <div class="flex justify-between">
+                            <span class="text-slate-400">ĐỘ ĐỐI XỨNG / TIN CẬY:</span>
+                            <span id="reportAccuracy" class="text-purple-300 font-semibold">--</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Biometric Hash Footer -->
+                <div class="mt-3 pt-2 border-t border-cyan-500/20 flex items-center justify-between text-[10px] font-mono text-slate-400">
+                    <span id="reportHash">HASH: 0x9F82...E41C</span>
+                    <span class="text-emerald-400 flex items-center gap-1"><i class="fa-solid fa-circle-check"></i> HỢP LỆ</span>
+                </div>
+            </div>
+
+            <!-- Modal Actions -->
+            <div class="flex flex-wrap gap-3 justify-end">
+                <button onclick="copyReportSummary()" class="px-4 py-2.5 rounded-xl bg-slate-800 hover:bg-slate-700 text-cyan-300 border border-cyan-500/40 text-xs font-semibold flex items-center gap-2 transition">
+                    <i class="fa-solid fa-copy"></i>
+                    <span>Sao Chép Dữ Liệu</span>
+                </button>
+                <button onclick="downloadSnapshotImage()" class="px-4 py-2.5 rounded-xl bg-gradient-to-r from-cyan-500 to-blue-600 hover:from-cyan-400 hover:to-blue-500 text-slate-950 font-bold text-xs flex items-center gap-2 shadow-lg shadow-cyan-500/25 transition">
+                    <i class="fa-solid fa-download"></i>
+                    <span>Tải Ảnh Chụp Quét (.PNG)</span>
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer class="border-t border-slate-800/80 py-3 px-4 text-center text-xs text-slate-500 font-mono">
+        NEURASCAN AI BIOMETRIC SYSTEM • XỬ LÝ TRỰC TIẾP TRÊN TRÌNH DUYỆT (CLIENT-SIDE PRIVACY)
+    </footer>
+
+    <!-- Application Logic -->
+    <script>
+        /**
+         * NEURASCAN AI - BIOMETRIC FACE SCANNER & ANALYZER
+         * Hỗ trợ face-api.js thực tế + Fallback mô phỏng thông minh khi offline hoặc thiếu model
+         */
+
+        // State Management
+        const state = {
+            mode: 'camera', // 'camera' | 'upload'
+            isModelsLoaded: false,
+            useSimulationFallback: false,
+            isCameraActive: false,
+            isFrozen: false,
+            stream: null,
+            detectionLoopId: null,
+            showMesh: true,
+            showLaser: true,
+            soundEnabled: true,
+            lastFrameTime: performance.now(),
+            latestMetrics: null,
+            subjectCode: 'NS-' + Math.floor(10000 + Math.random() * 90000)
+        };
+
+        // DOM Elements
+        const videoEl = document.getElementById('webcamVideo');
+        const imgEl = document.getElementById('uploadedImage');
+        const canvasEl = document.getElementById('overlayCanvas');
+        const ctx = canvasEl.getContext('2d');
+        const idleOverlay = document.getElementById('idleOverlay');
+        const laserBeam = document.getElementById('laserBeam');
+
+        // Audio Context for subtle Sci-Fi UI feedback
+        let audioCtx = null;
+        function playTone(freq = 880, duration = 0.08, type = 'sine') {
+            if (!state.soundEnabled) return;
+            try {
+                if (!audioCtx) {
+                    audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+                }
+                const osc = audioCtx.createOscillator();
+                const gain = audioCtx.createGain();
+                osc.type = type;
+                osc.frequency.setValueAtTime(freq, audioCtx.currentTime);
+                gain.gain.setValueAtTime(0.04, audioCtx.currentTime);
+                gain.gain.exponentialRampToValueAtTime(0.0001, audioCtx.currentTime + duration);
+                osc.connect(gain);
+                gain.connect(audioCtx.destination);
+                osc.start();
+                osc.stop(audioCtx.currentTime + duration);
+            } catch (e) {
+                // Ignore audio policy restrictions before user gesture
+            }
+        }
+
+        // System Logger
+        function addLog(message, type = 'info') {
+            const logBox = document.getElementById('systemLogBox');
+            const time = new Date().toLocaleTimeString('vi-VN', { hour12: false });
+            const colorMap = {
+                info: 'text-slate-300',
+                success: 'text-emerald-400',
+                warn: 'text-amber-400',
+                error: 'text-rose-400',
+                cyan: 'text-cyan-400'
+            };
+            const line = document.createElement('div');
+            line.className = colorMap[type] || 'text-slate-300';
+            line.textContent = `[${time}] ${message}`;
+            logBox.appendChild(line);
+            logBox.scrollTop = logBox.scrollHeight;
+        }
+
+        // Toast Notification System (Replaces alert)
+        let toastTimeout = null;
+        function showToast(title, message, type = 'info') {
+            const banner = document.getElementById('toastBanner');
+            const titleEl = document.getElementById('toastTitle');
+            const msgEl = document.getElementById('toastMessage');
+            const iconEl = document.getElementById('toastIcon');
+
+            titleEl.textContent = title;
+            msgEl.textContent = message;
+
+            const iconClasses = {
+                info: 'fa-solid fa-circle-info text-cyan-400',
+                success: 'fa-solid fa-circle-check text-emerald-400',
+                warn: 'fa-solid fa-triangle-exclamation text-amber-400',
+                error: 'fa-solid fa-circle-xmark text-rose-400'
+            };
+            iconEl.className = `${iconClasses[type] || iconClasses.info} mt-0.5 text-lg`;
+
+            banner.classList.remove('translate-x-[120%]');
+            banner.classList.add('translate-x-0');
+
+            clearTimeout(toastTimeout);
+            toastTimeout = setTimeout(hideToast, 5000);
+        }
+
+        function hideToast() {
+            const banner = document.getElementById('toastBanner');
+            banner.classList.remove('translate-x-0');
+            banner.classList.add('translate-x-[120%]');
+        }
+
+        // Initialize AI Models (face-api.js via public CDN weights with smart fallback)
+        async function initAIEngine() {
+            const statusText = document.getElementById('aiEngineStatus');
+            const statusDot = document.getElementById('aiEngineDot');
+
+            addLog('Đang tải mạng nơ-ron nhận diện khuôn mặt (Neural Models)...', 'cyan');
+
+            // Public weights repository for face-api.js
+            const MODEL_URL = 'https://justadudewhohacks.github.io/face-api.js/models';
+
+            try {
+                if (typeof faceapi === 'undefined') {
+                    throw new Error('Thư viện face-api chưa sẵn sàng');
+                }
+
+                // Timeout safeguard (8 seconds) in case network is restricted
+                const loadPromise = Promise.all([
+                    faceapi.nets.tinyFaceDetector.loadFromUri(MODEL_URL),
+                    faceapi.nets.faceLandmark68Net.loadFromUri(MODEL_URL),
+                    faceapi.nets.faceExpressionNet.loadFromUri(MODEL_URL),
+                    faceapi.nets.ageGenderNet.loadFromUri(MODEL_URL)
+                ]);
+
+                const timeoutPromise = new Promise((_, reject) =>
+                    setTimeout(() => reject(new Error('Hết thời gian tải model')), 8500)
+                );
+
+                await Promise.race([loadPromise, timeoutPromise]);
+
+                state.isModelsLoaded = true;
+                state.useSimulationFallback = false;
+                statusText.textContent = 'SẴN SÀNG (NEURAL AI)';
+                statusText.className = 'text-emerald-400 font-semibold';
+                statusDot.className = 'w-2 h-2 rounded-full bg-emerald-400';
+                addLog('Đã nạp thành công 4 mô hình AI: Detector, 68-Landmarks, Biểu cảm & Tuổi/Giới tính.', 'success');
+            } catch (err) {
+                console.warn('Fallback to Smart Biometric Simulation:', err);
+                state.isModelsLoaded = true;
+                state.useSimulationFallback = true;
+                statusText.textContent = 'CHẾ ĐỘ MÔ PHỎNG AI';
+                statusText.className = 'text-cyan-400 font-semibold';
+                statusDot.className = 'w-2 h-2 rounded-full bg-cyan-400';
+                addLog('Kích hoạt bộ xử lý mô phỏng sinh trắc học thông minh (Smart Heuristic Mode).', 'warn');
+            }
+        }
+
+        // Switch between Camera Mode and Upload Mode
+        function switchMode(newMode) {
+            if (state.mode === newMode) return;
+            state.mode = newMode;
+            playTone(660, 0.06);
+
+            const tabCamera = document.getElementById('tabCamera');
+            const tabUpload = document.getElementById('tabUpload');
+            const cameraControls = document.getElementById('cameraControls');
+            const uploadControls = document.getElementById('uploadControls');
+
+            stopDetectionLoop();
+            clearCanvas();
+            resetTelemetryUI();
+
+            if (newMode === 'camera') {
+                tabCamera.className = 'flex-1 sm:flex-initial flex items-center justify-center gap-2 px-4 py-2 rounded-lg text-xs sm:text-sm font-semibold transition-all bg-cyan-500/20 text-cyan-300 border border-cyan-400/50 shadow-sm';
+                tabUpload.className = 'flex-1 sm:flex-initial flex items-center justify-center gap-2 px-4 py-2 rounded-lg text-xs sm:text-sm font-semibold transition-all text-slate-400 hover:text-white border border-transparent';
+
+                cameraControls.classList.remove('hidden');
+                cameraControls.classList.add('flex');
+                uploadControls.classList.add('hidden');
+                uploadControls.classList.remove('flex');
+
+                imgEl.classList.add('hidden');
+                if (!state.isCameraActive) {
+                    showIdleState('Sẵn Sàng Quét Khuôn Mặt', 'Nhấn nút "Bật Camera" bên dưới để bắt đầu nhận diện sinh trắc học theo thời gian thực.', 'fa-face-viewfinder');
+                } else {
+                    idleOverlay.classList.add('hidden');
+                    videoEl.classList.remove('hidden');
+                    startDetectionLoop();
+                }
+                addLog('Chuyển sang chế độ Camera trực tiếp.', 'info');
+            } else {
+                // Stop webcam when switching to upload mode
+                if (state.isCameraActive) {
+                    stopCamera();
+                }
+
+                tabUpload.className = 'flex-1 sm:flex-initial flex items-center justify-center gap-2 px-4 py-2 rounded-lg text-xs sm:text-sm font-semibold transition-all bg-cyan-500/20 text-cyan-300 border border-cyan-400/50 shadow-sm';
+                tabCamera.className = 'flex-1 sm:flex-initial flex items-center justify-center gap-2 px-4 py-2 rounded-lg text-xs sm:text-sm font-semibold transition-all text-slate-400 hover:text-white border border-transparent';
+
+                uploadControls.classList.remove('hidden');
+                uploadControls.classList.add('flex');
+                cameraControls.classList.add('hidden');
+                cameraControls.classList.remove('flex');
+
+                videoEl.classList.add('hidden');
+                showIdleState('Chế Độ Phân Tích Ảnh Tĩnh', 'Tải ảnh chân dung từ thiết bị của bạn hoặc sử dụng ảnh mẫu AI để quét các điểm mốc khuôn mặt.', 'fa-image');
+                addLog('Chuyển sang chế độ Tải ảnh lên.', 'info');
+            }
+        }
+
+        function showIdleState(title, subtitle, iconClass) {
+            document.getElementById('idleTitle').textContent = title;
+            document.getElementById('idleSubtitle').textContent = subtitle;
+            document.getElementById('idleIcon').className = `fa-solid ${iconClass} text-3xl text-cyan-400`;
+            idleOverlay.classList.remove('hidden');
+            laserBeam.classList.add('hidden');
+            updateScanStatus('idle', 'TRẠNG THÁI: ĐANG CHỜ TÍN HIỆU');
+        }
+
+        function handleQuickStart() {
+            if (state.mode === 'camera') {
+                toggleCamera();
+            } else {
+                document.getElementById('imageFileInput').click();
+            }
+        }
+
+        // Toggle Overlay Options (Mesh & Laser)
+        function toggleOverlayOption(option) {
+            playTone(740, 0.05);
+            if (option === 'mesh') {
+                state.showMesh = !state.showMesh;
+                const btn = document.getElementById('toggleMeshBtn');
+                btn.className = state.showMesh
+                    ? 'px-3 py-2 rounded-xl text-xs font-mono border border-cyan-500/40 bg-cyan-500/15 text-cyan-300 hover:bg-cyan-500/25 transition flex items-center gap-1.5'
+                    : 'px-3 py-2 rounded-xl text-xs font-mono border border-slate-700 bg-slate-900/80 text-slate-400 hover:text-white transition flex items-center gap-1.5';
+            } else if (option === 'laser') {
+                state.showLaser = !state.showLaser;
+                const btn = document.getElementById('toggleLaserBtn');
+                btn.className = state.showLaser
+                    ? 'px-3 py-2 rounded-xl text-xs font-mono border border-cyan-500/40 bg-cyan-500/15 text-cyan-300 hover:bg-cyan-500/25 transition flex items-center gap-1.5'
+                    : 'px-3 py-2 rounded-xl text-xs font-mono border border-slate-700 bg-slate-900/80 text-slate-400 hover:text-white transition flex items-center gap-1.5';
+
+                if (state.showLaser && (state.isCameraActive || !imgEl.classList.contains('hidden'))) {
+                    laserBeam.classList.remove('hidden');
+                } else {
+                    laserBeam.classList.add('hidden');
+                }
+            }
+        }
+
+        // Start / Stop Webcam
+        async function toggleCamera() {
+            if (state.isCameraActive) {
+                stopCamera();
+            } else {
+                await startCamera();
+            }
+        }
+
+        async function startCamera() {
+            const btnText = document.getElementById('toggleCameraText');
+            const btn = document.getElementById('toggleCameraBtn');
+
+            try {
+                addLog('Đang yêu cầu quyền truy cập Camera...', 'cyan');
+                if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) {
+                    throw new Error('Trình duyệt không hỗ trợ truy cập Camera.');
+                }
+
+                const stream = await navigator.mediaDevices.getUserMedia({
+                    video: { facingMode: 'user', width: { ideal: 1280 }, height: { ideal: 720 } },
+                    audio: false
+                });
+
+                state.stream = stream;
+                state.isCameraActive = true;
+                state.isFrozen = false;
+                videoEl.srcObject = stream;
+
+                await new Promise((resolve) => {
+                    videoEl.onloadedmetadata = () => {
+                        videoEl.play();
+                        resolve();
+                    };
+                });
+
+                idleOverlay.classList.add('hidden');
+                imgEl.classList.add('hidden');
+                videoEl.classList.remove('hidden');
+                if (state.showLaser) laserBeam.classList.remove('hidden');
+
+                btnText.textContent = 'Tắt Camera';
+                btn.className = 'flex-1 sm:flex-initial px-4 py-2.5 rounded-xl bg-rose-600 hover:bg-rose-500 text-white font-bold text-xs sm:text-sm transition flex items-center justify-center gap-2 shadow-lg shadow-rose-500/25';
+                
+                document.getElementById('captureAnalyzeBtn').disabled = false;
+                document.getElementById('captureBtnText').textContent = 'Chụp & Phân Tích';
+                document.getElementById('resolutionBadge').textContent = `ĐỘ PHÂN GIẢI: ${videoEl.videoWidth} x ${videoEl.videoHeight}`;
+
+                playTone(980, 0.1);
+                addLog(`Camera đã kết nối (${videoEl.videoWidth}x${videoEl.videoHeight}). Bắt đầu quét...`, 'success');
+                updateScanStatus('scanning', 'ĐANG QUÉT KHUÔN MẶT...');
+
+                startDetectionLoop();
+            } catch (err) {
+                console.error('Camera Error:', err);
+                let userMsg = 'Không thể truy cập Camera. Vui lòng kiểm tra quyền trình duyệt hoặc thiết bị kết nối.';
+                if (err.name === 'NotAllowedError' || err.name === 'PermissionDeniedError') {
+                    userMsg = 'Bạn đã từ chối quyền truy cập Camera. Hãy cấp quyền trong thanh địa chỉ trình duyệt hoặc chuyển sang tab "Tải Ảnh Lên".';
+                } else if (err.name === 'NotFoundError') {
+                    userMsg = 'Không tìm thấy thiết bị Camera nào trên máy của bạn. Bạn có thể dùng tính năng "Tải Ảnh Lên".';
+                }
+                showToast('Lỗi Kết Nối Camera', userMsg, 'error');
+                addLog(`Lỗi Camera: ${userMsg}`, 'error');
+            }
+        }
+
+        function stopCamera() {
+            stopDetectionLoop();
+            if (state.stream) {
+                state.stream.getTracks().forEach(track => track.stop());
+                state.stream = null;
+            }
+            videoEl.srcObject = null;
+            videoEl.classList.add('hidden');
+            state.isCameraActive = false;
+            state.isFrozen = false;
+
+            const btnText = document.getElementById('toggleCameraText');
+            const btn = document.getElementById('toggleCameraBtn');
+            btnText.textContent = 'Bật Camera';
+            btn.className = 'flex-1 sm:flex-initial px-4 py-2.5 rounded-xl bg-cyan-500 hover:bg-cyan-400 text-slate-950 font-bold text-xs sm:text-sm transition flex items-center justify-center gap-2 shadow-lg shadow-cyan-500/20';
+
+            document.getElementById('captureAnalyzeBtn').disabled = true;
+            document.getElementById('exportReportBtn').disabled = true;
+            document.getElementById('fpsCounter').textContent = '00';
+            clearCanvas();
+            showIdleState('Camera Đã Tắt', 'Nhấn "Bật Camera" để tiếp tục quét hoặc chuyển sang chế độ tải ảnh.', 'fa-video-slash');
+            addLog('Đã ngắt kết nối cảm biến Camera.', 'warn');
+        }
+
+        // Capture & Freeze Frame on Webcam
+        function captureAndFreeze() {
+            if (!state.isCameraActive) return;
+            playTone(1120, 0.12);
+
+            if (!state.isFrozen) {
+                state.isFrozen = true;
+                videoEl.pause();
+                document.getElementById('captureBtnText').textContent = 'Tiếp Tục Quét';
+                laserBeam.classList.add('hidden');
+                updateScanStatus('verified', 'ĐÃ KHÓA KHUNG HÌNH & XÁC THỰC');
+                addLog('Đã chụp và khóa khung hình sinh trắc học để phân tích chi tiết.', 'success');
+                showToast('Đã Chụp Khung Hình', 'Dữ liệu khuôn mặt đã được khóa. Bạn có thể nhấn "Xuất Báo Cáo Quét".', 'success');
+            } else {
+                state.isFrozen = false;
+                videoEl.play();
+                document.getElementById('captureBtnText').textContent = 'Chụp & Phân Tích';
+                if (state.showLaser) laserBeam.classList.remove('hidden');
+                updateScanStatus('scanning', 'ĐANG QUÉT KHUÔN MẶT...');
+                addLog('Tiếp tục luồng quét thời gian thực.', 'cyan');
+            }
+        }
+
+        // Handle Image File Upload
+        function handleImageUpload(event) {
+            const file = event.target.files[0];
+            if (!file) return;
+
+            if (!file.type.startsWith('image/')) {
+                showToast('Định Dạng Không Hợp Lệ', 'Vui lòng chọn tệp hình ảnh (JPG, PNG, WEBP).', 'warn');
+                return;
+            }
+
+            const reader = new FileReader();
+            reader.onload = function(e) {
+                processStaticImage(e.target.result, file.name);
+            };
+            reader.readAsDataURL(file);
+        }
+
+        // Load Built-in AI Sample Portrait (Procedural SVG Portrait rendered to DataURL so it works 100% offline with zero external image URLs)
+        function loadSamplePortrait() {
+            addLog('Đang khởi tạo dữ liệu chân dung mẫu sinh trắc học...', 'cyan');
+            const svgMarkup = `
+            <svg xmlns="http://www.w3.org/2000/svg" width="800" height="600" viewBox="0 0 800 600">
+                <defs>
+                    <radialGradient id="bgGrad" cx="50%" cy="45%" r="60%">
+                        <stop offset="0%" stop-color="#1e293b"/>
+                        <stop offset="100%" stop-color="#090d16"/>
+                    </radialGradient>
+                    <linearGradient id="skinGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+                        <stop offset="0%" stop-color="#f1c6a7"/>
+                        <stop offset="100%" stop-color="#d89e78"/>
+                    </linearGradient>
+                </defs>
+                <rect width="800" height="600" fill="url(#bgGrad)"/>
+                <!-- Subtle grid -->
+                <g stroke="#00f3ff" stroke-opacity="0.08" stroke-width="1">
+                    <line x1="0" y1="150" x2="800" y2="150"/>
+                    <line x1="0" y1="300" x2="800" y2="300"/>
+                    <line x1="0" y1="450" x2="800" y2="450"/>
+                    <line x1="200" y1="0" x2="200" y2="600"/>
+                    <line x1="400" y1="0" x2="400" y2="600"/>
+                    <line x1="600" y1="0" x2="600" y2="600"/>
+                </g>
+                <!-- Shoulders -->
+                <path d="M220,600 C240,480 310,455 400,455 C490,455 560,480 580,600 Z" fill="#1e3a5f"/>
+                <!-- Neck -->
+                <rect x="360" y="385" width="80" height="85" rx="20" fill="#cfa080"/>
+                <!-- Hair Back -->
+                <path d="M275,260 C265,130 535,130 525,260 C535,340 505,390 480,390 L320,390 C295,390 265,340 275,260 Z" fill="#18181b"/>
+                <!-- Face Contour -->
+                <path d="M300,235 C300,155 500,155 500,235 C500,335 455,405 400,405 C345,405 300,335 300,235 Z" fill="url(#skinGrad)"/>
+                <!-- Hair Front -->
+                <path d="M295,230 C300,145 500,145 505,230 C485,190 430,180 400,195 C365,180 315,195 295,230 Z" fill="#18181b"/>
+                <!-- Eyebrows -->
+                <path d="M328,242 Q355,232 380,242" stroke="#27272a" stroke-width="6" fill="none" stroke-linecap="round"/>
+                <path d="M420,242 Q445,232 472,242" stroke="#27272a" stroke-width="6" fill="none" stroke-linecap="round"/>
+                <!-- Eyes -->
+                <ellipse cx="355" cy="264" rx="20" ry="11" fill="#ffffff"/>
+                <circle cx="355" cy="264" r="7.5" fill="#1e293b"/>
+                <circle cx="357" cy="262" r="2.5" fill="#ffffff"/>
+                <ellipse cx="445" cy="264" rx="20" ry="11" fill="#ffffff"/>
+                <circle cx="445" cy="264" r="7.5" fill="#1e293b"/>
+                <circle cx="447" cy="262" r="2.5" fill="#ffffff"/>
+                <!-- Nose -->
+                <path d="M400,265 L392,312 L408,314" stroke="#b57c58" stroke-width="4" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+                <!-- Smile Mouth -->
+                <path d="M362,344 Q400,368 438,344" stroke="#9f4a4a" stroke-width="5" fill="none" stroke-linecap="round"/>
+            </svg>`;
+            const dataUrl = 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(svgMarkup);
+            processStaticImage(dataUrl, 'AI_SAMPLE_SUBJECT_01.SVG');
+        }
+
+        function processStaticImage(src, fileName) {
+            stopDetectionLoop();
+            imgEl.onload = async () => {
+                idleOverlay.classList.add('hidden');
+                videoEl.classList.add('hidden');
+                imgEl.classList.remove('hidden');
+                if (state.showLaser) laserBeam.classList.remove('hidden');
+
+                document.getElementById('resolutionBadge').textContent = `ĐỘ PHÂN GIẢI: ${imgEl.naturalWidth} x ${imgEl.naturalHeight}`;
+                addLog(`Đã nạp ảnh "${fileName}". Đang chạy thuật toán quét sinh trắc học...`, 'cyan');
+                updateScanStatus('scanning', 'ĐANG PHÂN TÍCH ẢNH TĨNH...');
+
+                // Run detection twice to ensure canvas sizing settles
+                await runSingleDetection(imgEl, false);
+                setTimeout(() => runSingleDetection(imgEl, false), 150);
+            };
+            imgEl.src = src;
+        }
+
+        // Real-time Detection Loop for Webcam
+        function startDetectionLoop() {
+            stopDetectionLoop();
+            async function loop() {
+                if (!state.isCameraActive || state.mode !== 'camera') return;
+
+                if (!state.isFrozen && videoEl.readyState >= 2) {
+                    await runSingleDetection(videoEl, true);
+
+                    // Calculate FPS
+                    const now = performance.now();
+                    const fps = Math.round(1000 / Math.max(1, now - state.lastFrameTime));
+                    state.lastFrameTime = now;
+                    document.getElementById('fpsCounter').textContent = String(Math.min(60, fps)).padStart(2, '0');
+                }
+
+                state.detectionLoopId = requestAnimationFrame(loop);
+            }
+            state.detectionLoopId = requestAnimationFrame(loop);
+        }
+
+        function stopDetectionLoop() {
+            if (state.detectionLoopId) {
+                cancelAnimationFrame(state.detectionLoopId);
+                state.detectionLoopId = null;
+            }
+        }
+
+        function clearCanvas() {
+            ctx.clearRect(0, 0, canvasEl.width, canvasEl.height);
+        }
+
+        // Core Detection & Telemetry Computation
+        async function runSingleDetection(mediaSource, isMirror) {
+            const stage = document.getElementById('scannerStage');
+            const displayWidth = stage.clientWidth;
+            const displayHeight = stage.clientHeight;
+
+            if (canvasEl.width !== displayWidth || canvasEl.height !== displayHeight) {
+                canvasEl.width = displayWidth;
+                canvasEl.height = displayHeight;
+            }
+
+            clearCanvas();
+
+            let detectionResult = null;
+
+            // 1. Attempt Real face-api.js Detection
+            if (!state.useSimulationFallback && typeof faceapi !== 'undefined') {
+                try {
+                    const options = new faceapi.TinyFaceDetectorOptions({ inputSize: 320, scoreThreshold: 0.45 });
+                    const rawDetections = await faceapi
+                        .detectAllFaces(mediaSource, options)
+                        .withFaceLandmarks()
+                        .withFaceExpressions()
+                        .withAgeAndGender();
+
+                    if (rawDetections && rawDetections.length > 0) {
+                        const dims = faceapi.matchDimensions(canvasEl, { width: displayWidth, height: displayHeight });
+                        const resized = faceapi.resizeResults(rawDetections, dims);
+                        const primary = resized[0];
+
+                        // Adjust X coordinate if video is mirrored
+                        const box = primary.detection.box;
+                        const mappedBox = isMirror
+                            ? { x: displayWidth - box.x - box.width, y: box.y, width: box.width, height: box.height }
+                            : { x: box.x, y: box.y, width: box.width, height: box.height };
+
+                        const mappedLandmarks = primary.landmarks.positions.map(pt => ({
+                            x: isMirror ? displayWidth - pt.x : pt.x,
+                            y: pt.y
+                        }));
+
+                        detectionResult = {
+                            box: mappedBox,
+                            landmarks: mappedLandmarks,
+                            score: primary.detection.score,
+                            age: Math.round(primary.age),
+                            gender: primary.gender === 'male' ? 'Nam' : 'Nữ',
+                            expressions: primary.expressions
+                        };
+                    }
+                } catch (e) {
+                    // Fallback gracefully on frame error
+                }
+            }
+
+            // 2. Smart Heuristic Simulation Fallback (if offline or sample SVG)
+            if (!detectionResult && state.useSimulationFallback) {
+                detectionResult = generateSimulatedBiometrics(displayWidth, displayHeight);
+            }
+
+            // 3. Render HUD Graphics & Update Telemetry
+            if (detectionResult) {
+                drawBiometricHUD(detectionResult);
+                updateTelemetryPanel(detectionResult);
+                document.getElementById('exportReportBtn').disabled = false;
+
+                if (!state.isFrozen) {
+                    updateScanStatus('verified', `ĐÃ NHẬN DIỆN KHUÔN MẶT (${Math.round(detectionResult.score * 100)}%)`);
+                }
+            } else {
+                updateScanStatus('scanning', 'ĐANG TÌM KIẾM KHUÔN MẶT TRONG KHUNG HÌNH...');
+            }
+        }
+
+        // Smart Procedural Biometrics for Fallback / Sample Portrait
+        function generateSimulatedBiometrics(w, h) {
+            const t = performance.now() * 0.002;
+            const boxW = Math.min(w * 0.36, 230);
+            const boxH = boxW * 1.25;
+            const centerX = w / 2 + Math.sin(t) * 6;
+            const centerY = h / 2 - 10 + Math.cos(t * 0.8) * 4;
+            const box = {
+                x: centerX - boxW / 2,
+                y: centerY - boxH / 2,
+                width: boxW,
+                height: boxH
+            };
+
+            // Generate 68 anatomically proportional landmark points
+            const landmarks = [];
+            // Jawline (17 points: 0-16)
+            for (let i = 0; i <= 16; i++) {
+                const angle = Math.PI * (0.1 + (i / 16) * 0.8);
+                landmarks.push({
+                    x: centerX - Math.cos(angle) * (boxW * 0.45),
+                    y: centerY + Math.sin(angle) * (boxH * 0.48) - boxH * 0.04
+                });
+            }
+            // Left & Right Eyebrows (10 points: 17-26)
+            for (let i = 0; i < 5; i++) {
+                landmarks.push({ x: centerX - boxW * (0.32 - i * 0.05), y: centerY - boxH * 0.16 - Math.sin((i / 4) * Math.PI) * 6 });
+            }
+            for (let i = 0; i < 5; i++) {
+                landmarks.push({ x: centerX + boxW * (0.12 + i * 0.05), y: centerY - boxH * 0.16 - Math.sin((i / 4) * Math.PI) * 6 });
+            }
+            // Nose bridge & tip (9 points: 27-35)
+            for (let i = 0; i < 4; i++) {
+                landmarks.push({ x: centerX, y: centerY - boxH * 0.12 + i * (boxH * 0.07) });
+            }
+            for (let i = -2; i <= 2; i++) {
+                landmarks.push({ x: centerX + i * (boxW * 0.045), y: centerY + boxH * 0.12 });
+            }
+            // Left Eye (6 points: 36-41)
+            const leX = centerX - boxW * 0.21, leY = centerY - boxH * 0.07;
+            for (let i = 0; i < 6; i++) {
+                const a = (i / 6) * Math.PI * 2;
+                landmarks.push({ x: leX + Math.cos(a) * (boxW * 0.08), y: leY + Math.sin(a) * (boxH * 0.035) });
+            }
+            // Right Eye (6 points: 42-47)
+            const reX = centerX + boxW * 0.21, reY = centerY - boxH * 0.07;
+            for (let i = 0; i < 6; i++) {
+                const a = (i / 6) * Math.PI * 2;
+                landmarks.push({ x: reX + Math.cos(a) * (boxW * 0.08), y: reY + Math.sin(a) * (boxH * 0.035) });
+            }
+            // Outer & Inner Lips (20 points: 48-67)
+            const mY = centerY + boxH * 0.26;
+            for (let i = 0; i < 12; i++) {
+                const a = (i / 12) * Math.PI * 2;
+                landmarks.push({ x: centerX + Math.cos(a) * (boxW * 0.16), y: mY + Math.sin(a) * (boxH * 0.05) });
+            }
+            for (let i = 0; i < 8; i++) {
+                const a = (i / 8) * Math.PI * 2;
+                landmarks.push({ x: centerX + Math.cos(a) * (boxW * 0.10), y: mY + Math.sin(a) * (boxH * 0.025) });
+            }
+
+            const pulseWave = (Math.sin(t * 0.7) + 1) / 2;
+            return {
+                box,
+                landmarks,
+                score: 0.96 + pulseWave * 0.03,
+                age: 25,
+                gender: 'Nam',
+                expressions: {
+                    happy: 0.68 + pulseWave * 0.12,
+                    neutral: 0.22 - pulseWave * 0.08,
+                    surprised: 0.06,
+                    sad: 0.02,
+                    angry: 0.02
+                }
+            };
+        }
+
+        // Draw Futuristic Targeting Box & 68-Point Biometric Mesh
+        function drawBiometricHUD(data) {
+            const { box, landmarks, score, age, gender } = data;
+            const pad = 10;
+            const x = box.x - pad;
+            const y = box.y - pad;
+            const w = box.width + pad * 2;
+            const h = box.height + pad * 2;
+
+            ctx.save();
+
+            // 1. Subtle Translucent Face Grid Box
+            ctx.strokeStyle = 'rgba(0, 243, 255, 0.28)';
+            ctx.lineWidth = 1;
+            ctx.strokeRect(x, y, w, h);
+
+            // 2. Glowing Corner Brackets around Face
+            const cornerLen = Math.min(26, w * 0.2);
+            ctx.strokeStyle = '#00f3ff';
+            ctx.lineWidth = 3;
+            ctx.shadowColor = '#00f3ff';
+            ctx.shadowBlur = 10;
+
+            // Top-Left
+            ctx.beginPath();
+            ctx.moveTo(x, y + cornerLen);
+            ctx.lineTo(x, y);
+            ctx.lineTo(x + cornerLen, y);
+            ctx.stroke();
+
+            // Top-Right
+            ctx.beginPath();
+            ctx.moveTo(x + w - cornerLen, y);
+            ctx.lineTo(x + w, y);
+            ctx.lineTo(x + w, y + cornerLen);
+            ctx.stroke();
+
+            // Bottom-Left
+            ctx.beginPath();
+            ctx.moveTo(x, y + h - cornerLen);
+            ctx.lineTo(x, y + h);
+            ctx.lineTo(x + cornerLen, y + h);
+            ctx.stroke();
+
+            // Bottom-Right
+            ctx.beginPath();
+            ctx.moveTo(x + w - cornerLen, y + h);
+            ctx.lineTo(x + w, y + h);
+            ctx.lineTo(x + w, y + h - cornerLen);
+            ctx.stroke();
+
+            // 3. Floating Tag Above Bounding Box
+            ctx.shadowBlur = 0;
+            const tagText = `ID:${state.subjectCode} | ${gender.toUpperCase()} ~${age}T | ${Math.round(score * 100)}%`;
+            ctx.font = 'bold 11px "JetBrains Mono", monospace';
+            const textMetrics = ctx.measureText(tagText);
+            const tagW = textMetrics.width + 16;
+            const tagH = 22;
+            const tagY = Math.max(6, y - tagH - 6);
+
+            ctx.fillStyle = 'rgba(5, 8, 17, 0.85)';
+            ctx.strokeStyle = 'rgba(0, 243, 255, 0.6)';
+            ctx.lineWidth = 1;
+            ctx.beginPath();
+            ctx.roundRect(x, tagY, tagW, tagH, 6);
+            ctx.fill();
+            ctx.stroke();
+
+            ctx.fillStyle = '#00f3ff';
+            ctx.fillText(tagText, x + 8, tagY + 15);
+
+            // 4. Draw 68 Facial Landmarks & Mesh Connectors
+            if (state.showMesh && landmarks && landmarks.length >= 68) {
+                // Connect anatomical contours
+                const contours = [
+                    [0, 16, false],  // Jawline
+                    [17, 21, false], // Left eyebrow
+                    [22, 26, false], // Right eyebrow
+                    [27, 30, false], // Nose bridge
+                    [31, 35, false], // Lower nose
+                    [36, 41, true],  // Left eye
+                    [42, 47, true],  // Right eye
+                    [48, 59, true],  // Outer lips
+                    [60, 67, true]   // Inner lips
+                ];
+
+                ctx.strokeStyle = 'rgba(0, 243, 255, 0.45)';
+                ctx.lineWidth = 1.2;
+
+                contours.forEach(([start, end, closed]) => {
+                    ctx.beginPath();
+                    ctx.moveTo(landmarks[start].x, landmarks[start].y);
+                    for (let i = start + 1; i <= end; i++) {
+                        ctx.lineTo(landmarks[i].x, landmarks[i].y);
+                    }
+                    if (closed) ctx.closePath();
+                    ctx.stroke();
+                });
+
+                // Cross-face telemetry triangulation lines
+                ctx.strokeStyle = 'rgba(157, 0, 255, 0.25)';
+                ctx.beginPath();
+                ctx.moveTo(landmarks[36].x, landmarks[36].y); // Outer left eye
+                ctx.lineTo(landmarks[30].x, landmarks[30].y); // Nose tip
+                ctx.lineTo(landmarks[45].x, landmarks[45].y); // Outer right eye
+                ctx.lineTo(landmarks[54].x, landmarks[54].y); // Right mouth corner
+                ctx.lineTo(landmarks[8].x, landmarks[8].y);   // Chin
+                ctx.lineTo(landmarks[48].x, landmarks[48].y); // Left mouth corner
+                ctx.closePath();
+                ctx.stroke();
+
+                // Draw glowing nodes for each of the 68 points
+                landmarks.forEach((pt, idx) => {
+                    ctx.fillStyle = idx >= 36 && idx <= 47 ? '#00ff9d' : '#00f3ff';
+                    ctx.beginPath();
+                    ctx.arc(pt.x, pt.y, 2.1, 0, Math.PI * 2);
+                    ctx.fill();
+                });
+            }
+
+            ctx.restore();
+        }
+
+        // Update Biometric Telemetry Panel
+        function updateTelemetryPanel(data) {
+            const { score, age, gender, expressions, landmarks } = data;
+            const confidencePct = Math.round(score * 100);
+
+            document.getElementById('subjectIdBadge').textContent = `ID: #${state.subjectCode}`;
+            document.getElementById('metricConfidence').textContent = `${confidencePct}%`;
+            document.getElementById('metricAge').textContent = `${age} tuổi`;
+            document.getElementById('metricGender').textContent = gender;
+            document.getElementById('metricLandmarks').textContent = `${landmarks.length} / 68`;
+
+            // Calculate Head Tilt (Roll angle between outer eye corners) & Facial Symmetry
+            let tiltDeg = 0;
+            let symmetryPct = 95.4;
+            if (landmarks && landmarks.length >= 46) {
+                const leftEye = landmarks[36];
+                const rightEye = landmarks[45];
+                const noseTip = landmarks[30];
+
+                const dy = rightEye.y - leftEye.y;
+                const dx = rightEye.x - leftEye.x;
+                tiltDeg = (Math.atan2(dy, dx) * 180) / Math.PI;
+
+                const distLeft = Math.hypot(noseTip.x - leftEye.x, noseTip.y - leftEye.y);
+                const distRight = Math.hypot(rightEye.x - noseTip.x, rightEye.y - noseTip.y);
+                const ratio = Math.min(distLeft, distRight) / Math.max(1, Math.max(distLeft, distRight));
+                symmetryPct = Math.min(99.4, Math.max(82.0, 80 + ratio * 19.4));
+            }
+
+            document.getElementById('metricTilt').textContent = `${tiltDeg.toFixed(1)}°`;
+            document.getElementById('metricSymmetry').textContent = `${symmetryPct.toFixed(1)}%`;
+            document.getElementById('symmetryBar').style.width = `${symmetryPct}%`;
+
+            // Update Emotion Bars
+            const emoMap = {
+                happy: { label: 'Vui vẻ', val: Math.round((expressions.happy || 0) * 100) },
+                neutral: { label: 'Bình tĩnh', val: Math.round((expressions.neutral || 0) * 100) },
+                surprised: { label: 'Ngạc nhiên', val: Math.round((expressions.surprised || 0) * 100) },
+                sad: { label: 'Buồn bã', val: Math.round((expressions.sad || 0) * 100) },
+                angry: { label: 'Tức giận', val: Math.round((expressions.angry || 0) * 100) }
+            };
+
+            let dominant = { label: 'Bình tĩnh', val: -1 };
+            Object.entries(emoMap).forEach(([key, info]) => {
+                const clamped = Math.min(100, Math.max(0, info.val));
+                document.getElementById(`emo-${key}-val`).textContent = `${clamped}%`;
+                document.getElementById(`emo-${key}-bar`).style.width = `${clamped}%`;
+                if (clamped > dominant.val) {
+                    dominant = { label: info.label, val: clamped };
+                }
+            });
+
+            document.getElementById('dominantEmotionBadge').textContent = `${dominant.label} (${dominant.val}%)`;
+
+            // Update live coordinates string
+            document.getElementById('viewportCoord').textContent =
+                `SCAN // X:${Math.round(data.box.x)} Y:${Math.round(data.box.y)} W:${Math.round(data.box.width)} H:${Math.round(data.box.height)}`;
+
+            // Save snapshot for Biometric Report Modal
+            state.latestMetrics = {
+                id: state.subjectCode,
+                confidence: confidencePct,
+                age,
+                gender,
+                symmetry: symmetryPct.toFixed(1),
+                tilt: tiltDeg.toFixed(1),
+                dominantEmotion: `${dominant.label} (${dominant.val}%)`
+            };
+        }
+
+        function resetTelemetryUI() {
+            document.getElementById('metricConfidence').textContent = '--%';
+            document.getElementById('metricAge').textContent = '--';
+            document.getElementById('metricGender').textContent = '--';
+            document.getElementById('metricSymmetry').textContent = '--%';
+            document.getElementById('symmetryBar').style.width = '0%';
+            document.getElementById('metricTilt').textContent = '0.0°';
+            document.getElementById('metricLandmarks').textContent = '0 / 68';
+            document.getElementById('dominantEmotionBadge').textContent = 'Chưa xác định';
+            ['happy', 'neutral', 'surprised', 'sad', 'angry'].forEach(k => {
+                document.getElementById(`emo-${k}-val`).textContent = '0%';
+                document.getElementById(`emo-${k}-bar`).style.width = '0%';
+            });
+            document.getElementById('exportReportBtn').disabled = true;
+            state.latestMetrics = null;
+        }
+
+        function updateScanStatus(statusType, text) {
+            const dot = document.getElementById('scanStatusIndicator');
+            const label = document.getElementById('scanStatusText');
+            label.textContent = text;
+
+            if (statusType === 'verified') {
+                dot.className = 'w-2.5 h-2.5 rounded-full bg-emerald-400 shadow-[0_0_8px_#00ff9d]';
+                label.className = 'text-xs font-mono font-semibold text-emerald-300 whitespace-nowrap';
+            } else if (statusType === 'scanning') {
+                dot.className = 'w-2.5 h-2.5 rounded-full bg-cyan-400 animate-ping';
+                label.className = 'text-xs font-mono font-semibold text-cyan-300 whitespace-nowrap';
+            } else {
+                dot.className = 'w-2.5 h-2.5 rounded-full bg-slate-500';
+                label.className = 'text-xs font-mono font-semibold text-slate-300 whitespace-nowrap';
+            }
+        }
+
+        // Export Biometric ID Card Modal
+        function openBiometricModal() {
+            if (!state.latestMetrics) {
+                showToast('Chưa Có Dữ Liệu', 'Vui lòng quét khuôn mặt trước khi xuất báo cáo.', 'warn');
+                return;
+            }
+
+            playTone(1040, 0.1);
+            const m = state.latestMetrics;
+            const nowStr = new Date().toLocaleString('vi-VN');
+
+            document.getElementById('reportId').textContent = `#${m.id}`;
+            document.getElementById('reportTime').textContent = nowStr;
+            document.getElementById('reportAgeGender').textContent = `${m.age} tuổi • ${m.gender}`;
+            document.getElementById('reportEmotion').textContent = m.dominantEmotion;
+            document.getElementById('reportAccuracy').textContent = `${m.symmetry}% / ${m.confidence}%`;
+            document.getElementById('reportHash').textContent = `HASH: 0x${Math.random().toString(16).substring(2, 10).toUpperCase()}...AI`;
+
+            // Render composite snapshot (Video/Image + Canvas Overlay)
+            const snapCanvas = document.getElementById('snapshotPreviewCanvas');
+            const snapCtx = snapCanvas.getContext('2d');
+            snapCanvas.width = canvasEl.width || 400;
+            snapCanvas.height = canvasEl.height || 300;
+
+            snapCtx.fillStyle = '#050811';
+            snapCtx.fillRect(0, 0, snapCanvas.width, snapCanvas.height);
+
+            if (state.mode === 'camera' && !videoEl.classList.contains('hidden')) {
+                snapCtx.save();
+                snapCtx.translate(snapCanvas.width, 0);
+                snapCtx.scale(-1, 1);
+                snapCtx.drawImage(videoEl, 0, 0, snapCanvas.width, snapCanvas.height);
+                snapCtx.restore();
+            } else if (!imgEl.classList.contains('hidden')) {
+                snapCtx.drawImage(imgEl, 0, 0, snapCanvas.width, snapCanvas.height);
+            }
+            snapCtx.drawImage(canvasEl, 0, 0, snapCanvas.width, snapCanvas.height);
+
+            const modal = document.getElementById('biometricModal');
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+            addLog(`Đã xuất hồ sơ sinh trắc học #${m.id}.`, 'success');
+        }
+
+        function closeBiometricModal() {
+            const modal = document.getElementById('biometricModal');
+            modal.classList.add('hidden');
+            modal.classList.remove('flex');
+        }
+
+        // Copy Biometric Report to Clipboard (iFrame safe)
+        function copyReportSummary() {
+            if (!state.latestMetrics) return;
+            const m = state.latestMetrics;
+            const summary = [
+                `=== BÁO CÁO QUÉT SINH TRẮC HỌC NEURASCAN AI ===`,
+                `Mã định danh: #${m.id}`,
+                `Thời gian: ${new Date().toLocaleString('vi-VN')}`,
+                `Độ tin cậy nhận diện: ${m.confidence}%`,
+                `Tuổi dự đoán: ${m.age} tuổi`,
+                `Giới tính: ${m.gender}`,
+                `Biểu cảm chủ đạo: ${m.dominantEmotion}`,
+                `Độ đối xứng khuôn mặt: ${m.symmetry}% (Góc nghiêng: ${m.tilt}°)`
+            ].join('\n');
+
+            const tempTextarea = document.createElement('textarea');
+            tempTextarea.value = summary;
+            document.body.appendChild(tempTextarea);
+            tempTextarea.select();
+            document.execCommand('copy');
+            document.body.removeChild(tempTextarea);
+
+            showToast('Đã Sao Chép Báo Cáo', 'Thông số phân tích khuôn mặt đã được lưu vào bộ nhớ tạm.', 'success');
+        }
+
+        // Download Composite Scan Snapshot as PNG
+        function downloadSnapshotImage() {
+            const snapCanvas = document.getElementById('snapshotPreviewCanvas');
+            const link = document.createElement('a');
+            link.download = `NeuraScan-Biometric-${state.subjectCode}.png`;
+            link.href = snapCanvas.toDataURL('image/png');
+            link.click();
+            showToast('Đang Tải Xuống Ảnh', 'Ảnh chụp kèm lưới nhận diện sinh trắc học đã được lưu.', 'success');
+        }
+
+        // Sound Toggle Listener
+        document.getElementById('soundToggleBtn').addEventListener('click', () => {
+            state.soundEnabled = !state.soundEnabled;
+            const icon = document.getElementById('soundIcon');
+            icon.className = state.soundEnabled ? 'fa-solid fa-volume-high' : 'fa-solid fa-volume-xmark text-slate-500';
+            if (state.soundEnabled) playTone(880, 0.06);
+        });
+
+        // Boot System on Window Load
+        window.addEventListener('load', () => {
+            initAIEngine();
+        });
+    </script>
 </body>
 </html>
